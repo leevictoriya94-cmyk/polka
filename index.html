@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f5eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1828" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Полка">
+<title>Моя книжная полка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&family=PT+Mono&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and tender: a cosy reading diary kept for oneself, soft like a hand-painted animated film
+   IDEA a paper notebook on a sunny desk: beige paper, lavender ink, a taped sticker, a spiral-bound page for each book
+   PICTURE the month calendar with circled reading days beside the girl-on-books drawing; a tap opens a soft line chart of pages
+   COLOUR warm beige ground, cream cards, light lavender fills, deep violet ink, rose hearts; night is the same desk by lamplight
+   TYPE Lora for titles, Nunito for text, PT Mono and Caveat inside the notebook page
+   LAYOUT laptop: calendar, picture and three pastel tiles in one row, shelves below in two columns of three; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5eee3,#1c1828);--card:light-dark(#fffaf3,#272138);--ink:light-dark(#3b3352,#efe8f7);--muted:light-dark(#8a7f96,#ab9fc0);
+--line:light-dark(#eadfce,#3b3352);--lav:light-dark(#cdbfee,#6a5a9c);--lav2:light-dark(#ece5fa,#30294a);--vio:light-dark(#7d68b8,#c0aef5);
+--sand:light-dark(#f2e4cc,#3a3226);--rose:light-dark(#f5dcdc,#46303c);--heart:light-dark(#d4859f,#eaa0ba);--paper:light-dark(#fdfaf4,#2b2540);
+--h0:light-dark(#efe7da,#2c2640);--h1:light-dark(#e2d8f5,#40366a);--h2:light-dark(#c8b7ee,#5d4d96);--h3:light-dark(#a28bdc,#8b75d0);--h4:light-dark(#7d68b8,#c0aef5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:24px}h3{font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{padding-top:clamp(20px,3vw,36px)}
+.hi{color:var(--muted);font-weight:600;margin:0 0 4px}
+h1{font-size:clamp(32px,4.6vw,46px)}
+.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.tabs a{color:var(--ink);text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.tabs a.on{background:var(--vio);color:#fff}
+:root[data-theme=dark] .tabs a.on{color:#1c1828}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs a.on{color:#1c1828}}
+.tabs .sp{flex:1}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--card);font-weight:700;box-shadow:0 1px 0 var(--line)}
+.btn.pri{background:var(--vio);color:#fff}
+:root[data-theme=dark] .btn.pri,:root[data-theme=dark] .tbtn.run{color:#1c1828}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri,:root:not([data-theme=light]) .tbtn.run{color:#1c1828}}
+.btn.soft{background:var(--lav2);color:var(--ink)}
+.btn.dan{background:transparent;color:#b5546f;box-shadow:inset 0 0 0 1px currentColor}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.demo{margin-top:16px;background:var(--lav2);border-radius:20px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
+.demo[hidden]{display:none}
+.view{padding-block:24px 56px}
+.view[hidden]{display:none}
+.box{background:var(--card);border-radius:26px;padding:20px}
+.home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3.2fr);gap:16px;margin-bottom:34px}
+.cal{cursor:pointer}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.calh b{font-family:Lora,Georgia,serif;font-size:21px;font-weight:600}
+.ib{background:none;border:0;min-width:40px;min-height:40px;border-radius:12px;color:var(--muted);font-size:18px}
+.ib:hover{background:var(--lav2);color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cg .wd{font-size:12px;font-weight:700;color:var(--muted);padding-bottom:4px}
+.cg .d{aspect-ratio:1;display:grid;place-items:center;font-size:14px;font-weight:600;border-radius:50%;max-width:44px;margin:auto;width:100%}
+.cg .d.r{background:var(--lav);color:var(--ink)}
+.cg .d.r.big{background:var(--vio);color:#fff}
+:root[data-theme=dark] .cg .d.r.big{color:#1c1828}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cg .d.r.big{color:#1c1828}}
+.cg .d.t{box-shadow:0 0 0 2px var(--heart)}
+.cg .d.f{color:color-mix(in srgb,var(--muted) 55%,transparent)}
+.calf{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
+.calf b{color:var(--ink)}
+.pic{background:#f4ecdf;border-radius:26px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:14px 10px 0;min-height:260px}
+.pic img{width:100%;max-width:260px;height:auto;display:block;mix-blend-mode:multiply}
+.tiles{display:grid;gap:16px;grid-template-rows:repeat(3,minmax(0,1fr))}
+.tile{border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.tile b{font-family:Lora,Georgia,serif;font-size:clamp(26px,3vw,32px);font-weight:600;line-height:1.05;white-space:nowrap}
+.tile small{font-size:14px;color:var(--muted);font-weight:600}
+.tile .tsub{font-size:13px;color:var(--muted)}
+.t1{background:var(--sand)}.t2{background:var(--lav2)}.t3{background:var(--rose)}
+.chartbox{margin:-18px 0 34px}
+.chartbox[hidden]{display:none}
+.fig{position:relative;height:260px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:12px Nunito,sans-serif;fill:var(--muted)}
+.cbh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}
+.shelf h2{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.shelf h2 span{font-family:Nunito,sans-serif;font-size:15px;color:var(--muted);font-weight:700}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
+.bk{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column}
+.bk .t{font-weight:800;line-height:1.25;margin-top:9px;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.bk .a{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk .bar{margin-top:7px}
+.bk .pc{font-size:12px;color:var(--muted);font-weight:700;margin-top:3px}
+.bk .icons{margin-top:5px}
+.cover{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;overflow:hidden;background:var(--c);color:#3b3352;display:flex;flex-direction:column;justify-content:center;padding:14% 12%;text-align:center;box-shadow:0 8px 18px -12px rgba(59,51,82,.55)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .ct{font-family:Lora,Georgia,serif;font-weight:600;font-size:var(--fs,15px);line-height:1.15;overflow-wrap:anywhere}
+.cover .ca{font-size:11px;margin-top:8px;opacity:.75}
+.cover .cr{width:28px;height:2px;border-radius:2px;background:currentColor;opacity:.35;margin:9px auto 0}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--vio)}
+.more{background:none;border:0;color:var(--vio);font-weight:700;padding:10px 0;min-height:44px}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:22px;color:var(--muted);text-align:center;font-size:15px}
+.find{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;align-items:center}
+.inp{min-height:44px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:8px 14px;font-size:16px;width:100%}
+textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
+.icons{display:inline-flex;gap:1px;vertical-align:middle}
+.icons svg{width:var(--is,15px);height:var(--is,15px)}
+.icons .f{fill:var(--heart)}.icons .e{fill:none;stroke:var(--heart);stroke-width:1.6}
+.icons button{background:none;border:0;padding:3px;min-width:38px;min-height:40px;display:grid;place-items:center}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.day{margin-bottom:20px}
+.dayh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding-bottom:6px;margin-bottom:4px;border-bottom:1.5px solid var(--line)}
+.dayh b{font-family:Lora,Georgia,serif;font-size:17px;font-weight:600}
+.dayh span{color:var(--muted);font-size:14px}
+.ses{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:7px 0}
+.mini{width:34px;aspect-ratio:2/3;border-radius:6px;background:var(--c);overflow:hidden;position:relative}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ses .tm{font-size:14px;color:var(--muted)}
+.ses .pg{font-weight:800;white-space:nowrap;text-align:right}
+.acts{display:flex}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:3px}
+.heat i{border-radius:50%;background:var(--h0)}
+.heat i.o{visibility:hidden}
+.heat i.l1{background:var(--h1)}.heat i.l2{background:var(--h2)}.heat i.l3{background:var(--h3)}.heat i.l4{background:var(--h4)}
+.scroll{overflow-x:auto;padding-bottom:4px}
+.legend{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sub{color:var(--muted);font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:20px}
+.seg{display:inline-flex;border-radius:999px;padding:4px;background:var(--card)}
+.seg button{border:0;background:none;min-height:38px;padding:0 15px;border-radius:999px;font-weight:700;font-size:14px}
+.seg button.on{background:var(--lav)}
+.nav{display:flex;align-items:center;gap:4px}
+.nav b{font-family:Lora,Georgia,serif;font-size:21px;font-weight:600;padding:0 6px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-bottom:20px}
+.kpi{padding:16px 18px;border-radius:22px;background:var(--card)}
+.kpi:nth-child(3n+1){background:var(--sand)}.kpi:nth-child(3n+2){background:var(--lav2)}.kpi:nth-child(3n){background:var(--rose)}
+.kpi b{display:block;font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.1}
+.kpi small{color:var(--muted);font-size:13px;font-weight:600}
+.kpi em{font-style:normal;font-size:13px;font-weight:700;color:var(--vio)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:210px;padding-top:22px;border-bottom:1.5px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.col i{display:block;background:var(--lav);border-radius:6px 6px 0 0}
+.col.mx i{background:var(--vio)}
+.col span{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;white-space:nowrap}
+.xl{display:flex;gap:3px;font-size:12px;color:var(--muted)}
+.xl span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.tl{position:relative;height:60px;background:var(--lav2);border-radius:16px;margin-top:8px}
+.tl i{position:absolute;top:12px;bottom:12px;background:var(--vio);border-radius:8px;min-width:4px}
+.tlx{position:relative;height:20px;font-size:12px;color:var(--muted)}
+.tlx span{position:absolute;transform:translateX(-50%)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.row b{text-align:right;white-space:nowrap}
+.fin{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border:0;border-bottom:1.5px solid var(--line);cursor:pointer;background:none;text-align:left;width:100%}
+.goal{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.goal .inp{width:90px}
+dialog{border:0;border-radius:26px;padding:0;width:min(820px,calc(100vw - 20px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 70px -24px rgba(40,30,70,.5)}
+dialog::backdrop{background:rgba(60,48,90,.38)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1.5px solid var(--line);position:sticky;top:0;background:var(--card);z-index:3}
+.db{padding:22px}
+.df{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:0 22px 22px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.form .full{grid-column:1/-1}
+.radios{display:flex;flex-wrap:wrap;gap:6px}
+.radios label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;background:var(--lav2);border-radius:999px;font-weight:700;cursor:pointer}
+.radios input,.check input{accent-color:var(--vio)}
+.check{display:flex!important;align-items:center;gap:10px}
+.check input{width:20px;height:20px}
+.upl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center}
+.hint{font-size:13px;color:var(--muted);font-weight:600}
+/* notebook page */
+#dBook{background:var(--paper);width:min(860px,calc(100vw - 16px))}
+#dBook .dh{background:var(--paper)}
+.nb{position:relative;padding:26px 26px 28px 64px;font-family:"PT Mono",ui-monospace,monospace}
+.nb::before{content:"";position:absolute;left:10px;top:14px;bottom:14px;width:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='24'%3E%3Ccircle cx='30' cy='12' r='4' fill='%23d8cfc0'/%3E%3Cpath d='M30 9 C12 4 2 9 4 12 C6 16 20 16 30 13' fill='none' stroke='%233b3352' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y}
+.nbt{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px;align-items:start}
+.nbt .cover{border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+.fld{margin-bottom:16px}
+.lb{font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+.vl{border-bottom:1.5px solid var(--ink);padding:4px 0 6px;font-size:15px;line-height:1.4;min-height:30px;overflow-wrap:anywhere}
+.nbs{margin-top:22px}
+.ta{width:100%;border:0;background:transparent;font:15px/1.6 "PT Mono",ui-monospace,monospace;color:inherit;resize:vertical;min-height:90px;padding:6px 0;background-image:linear-gradient(transparent calc(1.6em - 1px),var(--line) 0);background-size:100% 1.6em;background-attachment:local}
+.ta:focus{outline:none;background-color:color-mix(in srgb,var(--lav2) 45%,transparent)}
+.nbq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.stk{position:relative;background:light-dark(#ece7f3,#3a3352);padding:30px 20px 22px;margin-top:14px;transform:rotate(-1.2deg);box-shadow:0 10px 20px -16px rgba(0,0,0,.5)}
+.stk::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(2deg);background:light-dark(rgba(255,250,240,.75),rgba(255,255,255,.25));box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.stk h4{font-family:Caveat,cursive;font-size:26px;font-weight:700;margin:0 0 8px}
+.sc{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sc span{font-family:Caveat,cursive;font-size:23px;line-height:1}
+.dots{display:flex;gap:2px}
+.dots button{width:34px;height:36px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button i{width:22px;height:22px;border-radius:50%;border:1.6px solid var(--ink);display:block;transition:background .15s}
+.dots button.on i{background:var(--vio);border-color:var(--vio)}
+.stk p{font-family:Caveat,cursive;font-size:22px;line-height:1.2;margin:4px 0}
+.nbmeta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tag{display:inline-block;font:700 12px Nunito,sans-serif;padding:3px 10px;border-radius:999px;background:var(--lav2);color:var(--ink)}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.dates label{font-size:13px;display:grid;gap:4px;font-weight:700}
+.daysn{font:700 15px Nunito,sans-serif;color:var(--vio)}
+.nb .inp{font-family:Nunito,sans-serif;background:var(--card)}
+.nb .ses{font-family:Nunito,sans-serif}
+.pmeta{display:flex;justify-content:space-between;gap:8px;font:600 13px Nunito,sans-serif;color:var(--muted);margin-top:6px}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--lav2);color:var(--ink);font:700 13px Nunito,sans-serif}
+.tbtn svg{width:12px;height:12px;fill:currentColor}
+.tbtn.run{background:var(--vio);color:#fff}
+.nb .tbtn{margin-top:0}
+.timer{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:26px;background:var(--card);box-shadow:0 18px 40px -18px rgba(40,30,70,.55),0 0 0 1.5px var(--lav);width:min(560px,calc(100vw - 24px))}
+.timer[hidden]{display:none}
+.timer .mini{width:30px;flex:none}
+.timer .tt{flex:1;min-width:0}
+.timer .tt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer .tt span{font-size:12px;color:var(--muted)}
+.timer .clock{font:600 26px/1 Lora,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timer .clock.pz{color:var(--muted)}
+.timer .acts{gap:6px}
+.timer .btn{min-height:44px;padding:0 14px}
+body.timing main{padding-bottom:90px}
+@media(max-width:600px){.timer{flex-wrap:wrap}.timer .tt{flex-basis:calc(100% - 50px)}.timer .clock{font-size:24px;margin-right:auto}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1}
+body.timing .toast{bottom:110px}
+.sync{font-size:13px;color:var(--muted)}
+@media(max-width:960px){.home{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.tiles{grid-column:1/-1;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.shelves{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.home{grid-template-columns:minmax(0,1fr)}.pic{min-height:0;max-height:300px}.pic img{max-width:210px}.tiles{gap:10px}.tile{padding:12px;border-radius:20px}.tile b{font-size:22px}.tile small{font-size:12px}.tabs .sp{flex-basis:100%;height:0}.tabs a{padding:9px 14px}.form{grid-template-columns:minmax(0,1fr)}.nb{padding:18px 14px 22px 46px}.nb::before{left:2px}.nbt,.nbq{grid-template-columns:minmax(0,1fr)}.nbt .cover{max-width:200px}.dates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 3em}.db{padding:16px}.dh{padding:12px 16px}.df{padding:0 16px 16px}.g3{gap:14px 10px}.bk .t{font-size:14px}}
+.top{padding-top:max(clamp(20px,3vw,36px),calc(env(safe-area-inset-top,0px) + 12px))}
+.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.install{margin-top:16px;background:var(--sand);border-radius:20px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
+.install[hidden]{display:none}
+#dataBtn.due::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--heart);margin-left:8px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="hi" id="hello">Привет!</p>
+  <h1>Моя книжная полка</h1>
+  <nav class="tabs">
+    <a href="#shelf" data-v="shelf">Полка</a>
+    <a href="#diary" data-v="diary">Дневник</a>
+    <a href="#stats" data-v="stats">Аналитика</a>
+    <span class="sp"></span>
+    <button class="btn" id="dataBtn">Мои данные</button>
+    <button class="btn" id="addBook">Добавить книгу</button>
+    <button class="btn pri" id="logBtn">Записать чтение</button>
+  </nav>
+  <div class="install" id="installBar" hidden><span id="installText"></span><button class="btn sm pri" id="installBtn" hidden>Установить</button><button class="btn sm soft" id="installNo">Понятно</button></div>
+  <div class="demo" id="demoBar" hidden><span>Сейчас на полке пример, чтобы было видно, как всё работает. Добавьте свою первую книгу, и пример исчезнет.</span><button class="btn sm soft" id="clearDemo">Убрать пример</button></div>
+</div></header>
+
+<main>
+<section class="view" id="v-shelf"><div class="wrap">
+  <div class="home">
+    <div class="box cal" id="cal" role="button" tabindex="0" aria-label="Календарь месяца, нажмите, чтобы открыть график"></div>
+    <div class="pic"><img src="reading-girl.jpg" alt="Девочка читает, сидя на стопке книг, рядом два котика" width="540" height="717"></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="box chartbox" id="chartBox" hidden>
+    <div class="cbh"><h3 id="lcT"></h3><button class="btn sm soft" id="lcClose">Свернуть</button></div>
+    <div class="fig" id="lcBox"><svg id="lc" role="img" aria-label="Страницы по дням месяца"></svg></div>
+  </div>
+  <div class="find">
+    <input class="inp" id="q" type="search" placeholder="Найти книгу или автора" style="max-width:320px">
+    <select class="inp" id="sort" style="width:auto"><option value="recent">Сначала новые</option><option value="title">По названию</option><option value="rating">По оценке</option><option value="author">По автору</option></select>
+    <span class="sync" id="sync">Загрузка…</span>
+  </div>
+  <div class="shelves" id="shelves"></div>
+</div></section>
+
+<section class="view" id="v-diary" hidden><div class="wrap">
+  <div class="cols">
+    <div class="box">
+      <h2 style="margin-bottom:14px">Дневник чтения</h2>
+      <div id="days"></div>
+    </div>
+    <div class="box">
+      <h3>Полгода чтения</h3>
+      <p class="sub" id="dheatS"></p>
+      <div class="scroll"><div class="heat" id="heatDiary"></div></div>
+      <div class="legend">меньше <i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> больше страниц</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="view" id="v-stats" hidden><div class="wrap">
+  <div class="ctrl">
+    <div class="seg" id="per"><button data-p="day">День</button><button data-p="week">Неделя</button><button data-p="month">Месяц</button><button data-p="year">Год</button></div>
+    <div class="nav"><button class="ib" id="prev" aria-label="Назад">‹</button><b id="plabel"></b><button class="ib" id="next" aria-label="Вперёд">›</button></div>
+    <button class="btn sm" id="ptoday">Сегодня</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="cols">
+    <div class="box"><h3 id="chT"></h3><div id="chart"></div></div>
+    <div class="box"><h3>Когда я читаю</h3><p class="sub">Минуты чтения по времени суток</p><div class="rows" id="tod"></div></div>
+  </div>
+  <div class="cols" style="margin-top:20px">
+    <div class="box"><h3>Дочитано за период</h3><div id="fins"></div><div id="goal"></div></div>
+    <div class="box"><h3>Мои оценки дочитанных</h3><p class="sub">Средние кружочки из 5</p><div class="rows" id="avgs"></div><h3 style="margin-top:22px">Форматы</h3><div class="rows" id="fmts" style="margin-top:10px"></div></div>
+  </div>
+  <div class="box" id="yearHeat" style="margin-top:20px" hidden><h3>Каждый день года</h3><div class="scroll" style="margin-top:12px"><div class="heat" id="heatYear"></div></div></div>
+</div></section>
+</main>
+
+<dialog id="dBook"><div id="dBookIn"></div></dialog>
+<dialog id="dEdit"><form id="fEdit" method="dialog"></form></dialog>
+<dialog id="dLog"><form id="fLog" method="dialog"></form></dialog>
+<dialog id="dData"><div class="dh"><h3>Мои данные</h3><button type="button" class="ib" data-close aria-label="Закрыть">✕</button></div><div class="db">
+  <p class="sub" id="dataInfo" style="margin-top:0"></p>
+  <h3>Сохранить копию</h3>
+  <p class="sub">Файл со всеми книгами, оценками, заметками и записями чтения. Им можно перенести полку на другое устройство или в приложение.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" id="exFile">Скачать файл</button><button class="btn soft" id="exCopy">Скопировать текстом</button></div>
+  <h3 style="margin-top:26px">Загрузить книги</h3>
+  <p class="sub">Из файла копии или из скопированного текста. Книги добавятся к тем, что уже есть, одинаковые не задвоятся.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><label class="btn soft" for="imFile" style="display:inline-flex;align-items:center">Выбрать файл</label><input type="file" id="imFile" accept=".json,application/json,text/plain" hidden></div>
+  <textarea class="inp" id="imText" placeholder="Или вставьте сюда текст копии" style="margin-top:10px;min-height:80px"></textarea>
+  <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" id="imGo">Загрузить из текста</button></div>
+</div></dialog>
+<dialog id="dAsk" style="width:min(420px,calc(100vw - 20px))"><div class="db"><p id="askT" style="margin:0 0 18px;font-weight:700"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn soft" id="askNo">Отмена</button><button class="btn dan" id="askYes">Удалить</button></div></div></dialog>
+<div class="timer" id="timer" hidden role="status" aria-label="Секундомер чтения"><div id="tmMini"></div><div class="tt"><b id="tmTitle"></b><span id="tmSub"></span></div><div class="clock" id="tmClock">0:00</div><div class="acts"><button class="btn soft" id="tmPause">Пауза</button><button class="btn pri" id="tmStop">Стоп</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>ds(new Date());
+const diffD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const tmin=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?(+m[1])*60+(+m[2]):null};
+const dur=(a,b)=>{const x=tmin(a),y=tmin(b);if(x==null||y==null)return 0;let d=y-x;if(d<0)d+=1440;return d};
+const plural=(n,f)=>{n=Math.abs(n)%100;const n1=n%10;return f[n>10&&n<20?2:n1>1&&n1<5?1:n1==1?0:2]};
+const fmtMin=m=>{m=Math.round(m);if(m<60)return m+' мин';const h=Math.floor(m/60),r=m%60;return h+' ч'+(r?' '+r+' мин':'')};
+const MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MP=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+const MS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const WD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+const WS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const dLong=s=>{const d=pd(s);return d.getDate()+' '+MG[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'')};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const STATUS={reading:'Читаю',paused:'Отложено',want:'Хочу прочитать',done:'Прочитано',dropped:'Брошено'};
+const FMT={paper:'Бумажная',ebook:'Электронная',audio:'Аудиокнига'};
+const BIND=['Твёрдый переплёт','Мягкая обложка','Интегральный переплёт','Суперобложка','Подарочное издание'];
+const SCORES=[['plot','Сюжет'],['chars','Герои'],['emo','Эмоциональность']];
+const PASTEL=['#e6dcf7','#f6e3c8','#f5d9dc','#dbe8f2','#e3ecd9','#f1e0ee','#efe6d6'];
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const sc=(b,k)=>{const v=+(b.scores?.[k])||0;return b.scale5?v:(v?Math.max(1,Math.round(v/2)):0)};
+
+/* ---------- state & storage ---------- */
+const S={books:{},sessions:{},settings:{goal:24},demo:false};
+let backend=null,col=null,view='shelf',per='month',anchor=today(),calM=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+const LS='bookshelf.v1';
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}};
+const lsPut=()=>{if(S.demo)return;idbSave()};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2600)};
+const isDemoId=id=>/^d[bs]-/.test(id||'');
+
+function clearDemo(){S.books={};S.sessions={};S.demo=false;render()}
+async function put(kind,obj){
+  if(S.demo&&kind!=='settings'&&!isDemoId(obj.id)&&!(kind==='sessions'&&isDemoId(obj.bookId)))clearDemo();
+  if(kind==='settings')S.settings=obj;else S[kind][obj.id]=obj;
+  render();
+  if(S.demo&&kind!=='settings'){toast('Это пример: изменения не сохраняются');return}
+  lsPut();
+  if(backend==='db'){try{await col.doc(kind==='settings'?'settings':obj.id).set(JSON.parse(JSON.stringify(kind==='settings'?{kind:'settings',...obj}:obj)))}catch(e){toast(e&&e.code==='quota_exceeded'?'Место в хранилище закончилось':'Не удалось сохранить, попробуйте ещё раз')}}
+}
+async function del(kind,id){
+  delete S[kind][id];render();
+  if(S.demo)return;
+  lsPut();
+  if(backend==='db'){try{await col.doc(id).delete()}catch(e){toast('Не удалось удалить')}}
+}
+
+/* ---------- derived ---------- */
+const books=()=>Object.values(S.books);
+const sessions=()=>Object.values(S.sessions).sort((a,b)=>(b.date+b.from).localeCompare(a.date+a.from));
+function byDate(){const m={};for(const s of Object.values(S.sessions)){const d=m[s.date]||(m[s.date]={pages:0,min:0,list:[]});d.pages+=+s.pages||0;d.min+=dur(s.from,s.to);d.list.push(s)}return m}
+function readPages(b){if(b.status==='done')return +b.pages||0;let p=0;for(const s of Object.values(S.sessions))if(s.bookId===b.id)p+=+s.pages||0;return b.pages?Math.min(p,+b.pages):p}
+function daysOf(b){if(okDate(b.start)&&okDate(b.end))return diffD(b.start,b.end)+1;if(okDate(b.start)&&b.status==='reading')return diffD(b.start,today())+1;return 0}
+function streak(m){let d=new Date(),n=0;if(!m[ds(d)])d=addD(d,-1);while(m[ds(d)]){n++;d=addD(d,-1)}return n}
+const lvl=p=>!p?0:p<=10?1:p<=30?2:p<=60?3:4;
+const monday=d=>{const x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+
+/* ---------- pieces ---------- */
+const HEART='M12 20.5S3 15 3 9.2C3 6.3 5.2 4 8 4c1.7 0 3.2.9 4 2.2C12.8 4.9 14.3 4 16 4c2.8 0 5 2.3 5 5.2 0 5.8-9 11.3-9 11.3z';
+function icons(v,size,click){let h='';for(let i=1;i<=5;i++){const sv=`<svg viewBox="0 0 24 24"><path class="${i<=v?'f':'e'}" d="${HEART}"/></svg>`;h+=click?`<button type="button" data-rate="${i}" aria-label="Оценка ${i} из 5">${sv}</button>`:sv}return `<span class="icons" style="--is:${size||15}px">${h}</span>`}
+const pastel=b=>PASTEL[hash(b.title+b.author)%PASTEL.length];
+const imgOf=b=>typeof b.cover==='string'&&b.cover.startsWith('data:image/')?`<img src="${esc(b.cover)}" alt="">`:'';
+function cover(b,fs){const t=String(b.title||'');const f=fs||(t.length>40?11:t.length>22?13:15);const img=imgOf(b);return `<div class="cover" style="--c:${pastel(b)};--fs:${f}px">${img||`<div class="ct">${esc(t)}</div><div class="cr"></div><div class="ca">${esc(b.author)}</div>`}</div>`}
+const mini=b=>`<div class="mini" style="--c:${pastel(b)}">${imgOf(b)}</div>`;
+function heat(el,start,weeks,inRange){const m=byDate(),t=today();let h='';for(let w=0;w<weeks;w++)for(let d=0;d<7;d++){const day=ds(addD(start,w*7+d));if(day>t||(inRange&&!inRange(day))){h+='<i class="o"></i>';continue}const p=m[day]?.pages||0;h+=`<i class="l${lvl(p)}" title="${dLong(day)}: ${p} стр."></i>`}el.innerHTML=h}
+
+/* ---------- home: calendar, tiles, line chart ---------- */
+function renderHome(){
+  const h=new Date().getHours();$('#hello').textContent=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+  const m=byDate(),y=calM.getFullYear(),mo=calM.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(calM.getDay()+6)%7,t=today();
+  let pages=0,days=0,mx=0;for(let d=1;d<=n;d++){const p=m[ds(new Date(y,mo,d))]?.pages||0;pages+=p;if(p)days++;mx=Math.max(mx,p)}
+  let g=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div></div>'.repeat(lead);
+  for(let d=1;d<=n;d++){const k=ds(new Date(y,mo,d)),p=m[k]?.pages||0;g+=`<div class="d${p?' r':''}${p&&p===mx?' big':''}${k===t?' t':''}${k>t?' f':''}" title="${d} ${MG[mo]}${p?': '+p+' стр.':''}">${d}</div>`}
+  $('#cal').innerHTML=`<div class="calh"><button class="ib" data-cal="-1" aria-label="Прошлый месяц">‹</button><b>${MN[mo]} ${y}</b><button class="ib" data-cal="1" aria-label="Следующий месяц">›</button></div><div class="cg">${g}</div><div class="calf"><span>Читала <b>${days} ${plural(days,['день','дня','дней'])}</b> · <b>${pages} стр.</b></span><span>${$('#chartBox').hidden?'Нажмите, чтобы увидеть график':'График открыт ниже'}</span></div>`;
+  const tt=m[t]||{pages:0,min:0},st=streak(m),yr=new Date().getFullYear(),doneY=books().filter(b=>b.status==='done'&&String(b.end).startsWith(yr)).length,goal=S.settings.goal||0;
+  $('#tiles').innerHTML=`<div class="tile t1"><small>Сегодня</small><b>${tt.pages} стр.</b><span class="tsub">${tt.min?fmtMin(tt.min):'ещё не читала'}</span></div><div class="tile t2"><small>Читаю подряд</small><b>${st} ${plural(st,['день','дня','дней'])}</b><span class="tsub">${st?'не прерывайте серию':'начните сегодня'}</span></div><div class="tile t3" role="button" tabindex="0" data-goal="1" style="cursor:pointer" title="Изменить цель"><small>Книг за ${yr} · изменить цель</small><b>${doneY}${goal?' из '+goal:''}</b><span class="tsub">${goal?Math.round(doneY/goal*100)+'% цели':'цель можно задать в аналитике'}</span></div>`;
+  if(!$('#chartBox').hidden)drawLine();
+}
+function drawLine(){
+  const s=$('#lc'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const m=byDate(),y=calM.getFullYear(),mo=calM.getMonth(),n=new Date(y,mo+1,0).getDate(),t=today();
+  const pts=[];for(let d=1;d<=n;d++){const k=ds(new Date(y,mo,d));if(k>t)break;pts.push({d,p:m[k]?.pages||0})}
+  const tot=pts.reduce((a,x)=>a+x.p,0),best=pts.reduce((a,x)=>x.p>a.p?x:a,{p:0});
+  $('#lcT').textContent=tot?`В ${MP[mo]} больше всего страниц ${best.d} ${MG[mo]}: ${best.p}`:`В ${MP[mo]} записей пока нет`;
+  const L=38,R=14,T=20,B=28,mx=Math.max(10,...pts.map(x=>x.p)),step=mx<=40?10:mx<=100?25:mx<=200?50:100,top=Math.ceil(mx/step)*step;
+  const X=d=>L+(d-1)/(Math.max(1,n-1))*(W-L-R),Y=p=>T+(1-p/top)*(H-T-B);
+  let g='';for(let v=0;v<=top;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  const ticks=W<520?[1,10,20,n]:[1,5,10,15,20,25,n];
+  for(const d of ticks)g+=`<text x="${X(d)}" y="${H-6}" text-anchor="middle">${d}</text>`;
+  if(pts.length){
+    let path=`M${X(pts[0].d)},${Y(pts[0].p)}`;
+    for(let i=1;i<pts.length;i++){const p0=pts[Math.max(0,i-2)],p1=pts[i-1],p2=pts[i],p3=pts[Math.min(pts.length-1,i+1)];
+      const c1x=X(p1.d)+(X(p2.d)-X(p0.d))/6,c1y=Math.min(Y(0),Y(p1.p)+(Y(p2.p)-Y(p0.p))/6),c2x=X(p2.d)-(X(p3.d)-X(p1.d))/6,c2y=Math.min(Y(0),Y(p2.p)-(Y(p3.p)-Y(p1.p))/6);
+      path+=` C${c1x},${c1y} ${c2x},${c2y} ${X(p2.d)},${Y(p2.p)}`}
+    const last=pts[pts.length-1];
+    g+=`<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lav)" stop-opacity=".75"/><stop offset="1" stop-color="var(--lav)" stop-opacity="0"/></linearGradient></defs>`;
+    g+=`<path d="${path} L${X(last.d)},${Y(0)} L${X(pts[0].d)},${Y(0)}Z" fill="url(#lg)"/><path d="${path}" fill="none" stroke="var(--vio)" stroke-width="2.5" stroke-linecap="round"/>`;
+    for(const x of pts)if(x.p)g+=`<circle cx="${X(x.d)}" cy="${Y(x.p)}" r="${x===best?5.5:3.5}" fill="${x===best?'var(--vio)':'var(--card)'}" stroke="var(--vio)" stroke-width="2"><title>${x.d} ${MG[mo]}: ${x.p} стр.</title></circle>`;
+    if(best.p){const bx=X(best.d),anc=bx>W-80?'end':bx<L+40?'start':'middle';g+=`<text x="${bx}" y="${Y(best.p)-11}" text-anchor="${anc}" style="fill:var(--ink);font-weight:800">${best.p} стр.</text>`}
+  }
+  s.innerHTML=g;
+}
+const lro=new ResizeObserver(()=>{if(!$('#chartBox').hidden)drawLine()});lro.observe($('#lcBox'));
+function toggleChart(open){const b=$('#chartBox');b.hidden=!open;renderHome();if(open){drawLine();b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}}
+
+/* ---------- stopwatch ---------- */
+const PLAY='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+const tmr=()=>{const t=S.settings.timer;return t&&S.books[t.bookId]?t:null};
+const elapsed=t=>(t.acc||0)+(t.running?Math.max(0,Date.now()-t.runStart):0);
+const clock=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+pad(m):m)+':'+pad(x)};
+function tBtn(id){const t=tmr();const on=t&&t.bookId===id;return `<span class="tbtn${on?' run':''}" role="button" tabindex="0" data-timer="${esc(id)}">${on?'Идёт отсчёт':PLAY+' Засечь время'}</span>`}
+function startTimer(id){const t=tmr();if(t){if(t.bookId===id){showTimer();return}toast('Сначала остановите секундомер для «'+S.books[t.bookId].title+'»');return}
+  const now=Date.now();put('settings',{...S.settings,timer:{bookId:id,startedAt:now,runStart:now,acc:0,running:true}});toast('Секундомер запущен, приятного чтения')}
+function pauseTimer(){const t=tmr();if(!t)return;const now=Date.now();put('settings',{...S.settings,timer:t.running?{...t,acc:elapsed(t),running:false}:{...t,runStart:now,running:true}})}
+function stopTimer(){const t=tmr();if(!t)return;const ms=elapsed(t),st=new Date(t.startedAt),en=new Date(t.startedAt+ms);
+  if(t.running)put('settings',{...S.settings,timer:{...t,acc:ms,running:false}});
+  openLog(t.bookId,null,{date:ds(st),from:pad(st.getHours())+':'+pad(st.getMinutes()),to:pad(en.getHours())+':'+pad(en.getMinutes()),ms})}
+let tick=null;
+function showTimer(){const t=tmr(),bar=$('#timer');document.body.classList.toggle('timing',!!t);bar.hidden=!t;clearInterval(tick);if(!t)return;
+  const b=S.books[t.bookId],st=new Date(t.startedAt);$('#tmMini').innerHTML=mini(b);$('#tmTitle').textContent=b.title;$('#tmSub').textContent=(t.running?'Читаю с ':'На паузе · начала в ')+pad(st.getHours())+':'+pad(st.getMinutes());$('#tmPause').textContent=t.running?'Пауза':'Дальше';
+  const up=()=>{const c=$('#tmClock');c.textContent=clock(elapsed(t));c.classList.toggle('pz',!t.running)};up();if(t.running)tick=setInterval(up,1000)}
+
+/* ---------- shelves ---------- */
+const shown={};
+function renderShelf(){
+  renderHome();
+  const q=$('#q').value.trim().toLowerCase(),so=$('#sort').value;
+  const sorter=so==='title'?(a,b)=>a.title.localeCompare(b.title,'ru'):so==='author'?(a,b)=>String(a.author).localeCompare(b.author,'ru'):so==='rating'?(a,b)=>(b.rating||0)-(a.rating||0):(a,b)=>(b.created||0)-(a.created||0);
+  const all=books().filter(b=>!q||(b.title+' '+b.author).toLowerCase().includes(q)).sort(sorter);
+  const sec=[['reading','Читаю сейчас','Сейчас ничего не читаете. Откройте книгу из «Хочу прочитать» и запишите чтение.'],['done','Прочитано','Здесь появятся дочитанные книги.'],['want','Хочу прочитать','Добавьте книги, которые ждут своей очереди.'],['paused','Отложено',''],['dropped','Брошено','']];
+  $('#shelves').innerHTML=sec.map(([k,title,em])=>{const list=all.filter(b=>b.status===k);if((k==='dropped'||k==='paused')&&!list.length)return'';const lim=shown[k]||6;
+    return `<section class="shelf"><h2>${title}<span>${list.length}</span></h2>${list.length?`<div class="g3">${list.slice(0,lim).map(b=>{const p=readPages(b),pc=b.pages?Math.round(p/b.pages*100):0;return `<button class="bk" data-open="${esc(b.id)}">${cover(b)}<span class="t">${esc(b.title)}</span><span class="a">${esc(b.author)||'&nbsp;'}</span>${k==='reading'?`<span class="bar"><i style="width:${pc}%"></i></span><span class="pc">${pc}% · ${p} из ${b.pages||'?'}</span>${tBtn(b.id)}`:k==='done'?icons(b.rating||0,14):''}</button>`}).join('')}</div>${list.length>lim?`<button class="more" data-more="${k}">Показать все ${list.length}</button>`:''}`:`<div class="empty">${q?'Ничего не нашлось.':em}</div>`}</section>`}).join('');
+}
+
+/* ---------- diary ---------- */
+let diaryN=21;
+function renderDiary(){
+  const m=byDate(),dates=Object.keys(m).sort().reverse();
+  $('#days').innerHTML=dates.length?dates.slice(0,diaryN).map(d=>{const x=m[d];return `<div class="day"><div class="dayh"><b>${WS[pd(d).getDay()]}, ${dLong(d)}</b><span>${x.pages} стр. · ${fmtMin(x.min)}</span></div>${x.list.sort((a,b)=>a.from.localeCompare(b.from)).map(s=>{const b=S.books[s.bookId]||{title:'Книга удалена',author:''};return `<div class="ses">${mini(b)}<div><div style="font-weight:700">${esc(b.title)}</div><div class="tm">${esc(s.from)}–${esc(s.to)} · ${fmtMin(dur(s.from,s.to))}${s.note?' · '+esc(s.note):''}</div></div><div class="pg">${+s.pages||0} стр.</div><div class="acts"><button class="ib" data-es="${esc(s.id)}" aria-label="Изменить">✎</button><button class="ib" data-ds="${esc(s.id)}" aria-label="Удалить">✕</button></div></div>`}).join('')}</div>`}).join('')+(dates.length>diaryN?`<button class="btn soft" id="moreDays">Показать ещё</button>`:''):`<div class="empty">Записей пока нет. Нажмите «Записать чтение», когда почитаете.</div>`;
+  const tot=Object.values(m).reduce((a,x)=>a+x.pages,0),n=Object.keys(m).length;
+  $('#dheatS').textContent=`${n} ${plural(n,['день','дня','дней'])} с книгой, ${tot} стр. всего`;
+  heat($('#heatDiary'),addD(monday(new Date()),-25*7),26);
+}
+
+/* ---------- stats ---------- */
+function range(p,a){const d=pd(a);if(p==='day')return[d,d];if(p==='week'){const s=monday(d);return[s,addD(s,6)]}if(p==='month')return[new Date(d.getFullYear(),d.getMonth(),1),new Date(d.getFullYear(),d.getMonth()+1,0)];return[new Date(d.getFullYear(),0,1),new Date(d.getFullYear(),11,31)]}
+function shift(n){const d=pd(anchor);if(per==='day')d.setDate(d.getDate()+n);else if(per==='week')d.setDate(d.getDate()+7*n);else if(per==='month'){d.setDate(1);d.setMonth(d.getMonth()+n)}else d.setFullYear(d.getFullYear()+n);anchor=ds(d);renderStats()}
+function label(p,[a,b]){if(p==='day')return WD[a.getDay()]+', '+a.getDate()+' '+MG[a.getMonth()];if(p==='week')return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MG[a.getMonth()]}`:`${a.getDate()} ${MS[a.getMonth()]} – ${b.getDate()} ${MS[b.getMonth()]}`;if(p==='month')return MN[a.getMonth()]+' '+a.getFullYear();return String(a.getFullYear())}
+function agg(a,b){const A=ds(a),B=ds(b);const ss=Object.values(S.sessions).filter(s=>s.date>=A&&s.date<=B);let pages=0,min=0,pm=0;const days=new Set();for(const s of ss){pages+=+s.pages||0;const d=dur(s.from,s.to);min+=d;if(d)pm+=+s.pages||0;days.add(s.date)}return{ss,pages,min,days:days.size,speed:min?Math.round(pm/min*60):0,fin:books().filter(x=>x.status==='done'&&okDate(x.end)&&x.end>=A&&x.end<=B)}}
+function renderStats(){
+  document.querySelectorAll('#per button').forEach(b=>b.classList.toggle('on',b.dataset.p===per));
+  const [a,b]=range(per,anchor),r=agg(a,b),span=diffD(ds(a),ds(b))+1;
+  const pa=per==='month'?new Date(a.getFullYear(),a.getMonth()-1,1):per==='year'?new Date(a.getFullYear()-1,0,1):addD(a,-span);
+  const pb=per==='month'?new Date(a.getFullYear(),a.getMonth(),0):per==='year'?new Date(a.getFullYear()-1,11,31):addD(a,-1);
+  const prev=agg(pa,pb);
+  $('#plabel').textContent=label(per,[a,b]);
+  const ch=prev.pages?Math.round((r.pages-prev.pages)/prev.pages*100):null;
+  const rated=r.fin.filter(x=>x.rating);const avgR=rated.length?(rated.reduce((s,x)=>s+x.rating,0)/rated.length).toFixed(1).replace('.',','):'—';
+  const pastDays=Math.max(1,Math.min(span,diffD(ds(a),today())+1));
+  $('#kpis').innerHTML=[[r.pages,'страниц прочитано',ch==null?'':`<em>${ch>=0?'+':''}${ch}% к прошлому</em>`],[fmtMin(r.min),'время за книгой',r.ss.length?`<em>${r.ss.length} ${plural(r.ss.length,['сессия','сессии','сессий'])}</em>`:''],[per==='day'?(r.days?'да':'нет'):r.days+' из '+pastDays,per==='day'?'читала в этот день':'дней с чтением',''],[r.speed||'—','стр. в час',''],[r.fin.length,plural(r.fin.length,['книга дочитана','книги дочитано','книг дочитано']),''],[avgR,'средняя оценка в сердечках','']].map(k=>`<div class="kpi"><b>${k[0]}</b><small>${k[1]}</small>${k[2]?'<br>'+k[2]:''}</div>`).join('');
+  const m=byDate();
+  if(per==='day'){
+    const A=ds(a),list=(m[A]?.list||[]).slice().sort((x,y)=>x.from.localeCompare(y.from));
+    $('#chT').textContent=list.length?`${list.length} ${plural(list.length,['сессия','сессии','сессий'])}, ${m[A].pages} стр.`:'В этот день чтения не было';
+    $('#chart').innerHTML=`<div class="tl">${list.map(s=>{const f=tmin(s.from),d=dur(s.from,s.to);return `<i style="left:${f/14.4}%;width:${Math.min(d,1440-f)/14.4}%" title="${esc(s.from)}–${esc(s.to)}"></i>`}).join('')}</div><div class="tlx">${[0,6,12,18,24].map(h=>`<span style="left:${h/24*100}%">${pad(h)}:00</span>`).join('')}</div><div style="margin-top:14px">${list.map(s=>`<div class="ses" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(S.books[s.bookId]?.title||'—')}</b><div class="tm">${esc(s.from)}–${esc(s.to)} · ${fmtMin(dur(s.from,s.to))}</div></div><div class="pg">${+s.pages||0} стр.</div></div>`).join('')}</div>`;
+  }else{
+    let bk=[];
+    if(per==='year')for(let i=0;i<12;i++){let p=0;for(const d in m)if(pd(d).getFullYear()===a.getFullYear()&&pd(d).getMonth()===i)p+=m[d].pages;bk.push({l:MS[i],full:MN[i],p})}
+    else for(let d=new Date(a);d<=b;d=addD(d,1)){const k=ds(d);bk.push({l:per==='week'?WS[d.getDay()]+' '+d.getDate():String(d.getDate()),full:dLong(k),p:m[k]?.pages||0})}
+    const mx=Math.max(1,...bk.map(x=>x.p)),top=bk.reduce((x,y)=>y.p>x.p?y:x,bk[0]);
+    $('#chT').textContent=top.p?`Больше всего: ${top.full}, ${top.p} стр.`:'За этот период записей нет';
+    const many=bk.length>14,nar=innerWidth<520;
+    $('#chart').innerHTML=`<div class="chart">${bk.map(x=>`<div class="col ${x===top&&x.p?'mx':''}" title="${x.full}: ${x.p} стр."><span style="bottom:${x.p/mx*100}%">${x.p&&(!many||x===top)?x.p:''}</span><i style="height:${x.p/mx*100}%"></i></div>`).join('')}</div><div class="xl">${bk.map((x,i)=>`<span>${!many||(i%(nar?7:5)===0)?x.l:''}</span>`).join('')}</div>`;
+  }
+  const tod=[['Утро, 5–12',300,720],['День, 12–17',720,1020],['Вечер, 17–23',1020,1380],['Ночь, 23–5',1380,1740]].map(([l,f,t])=>{let v=0;for(const s of r.ss){let x=tmin(s.from);if(x<300)x+=1440;if(x>=f&&x<t)v+=dur(s.from,s.to)}return[l,v]});
+  const tm=Math.max(1,...tod.map(x=>x[1]));
+  $('#tod').innerHTML=tod.map(([l,v])=>`<div class="row"><span>${l}</span><div class="bar"><i style="width:${v/tm*100}%"></i></div><b>${v?fmtMin(v).replace(' мин','м').replace(' ч','ч'):'—'}</b></div>`).join('');
+  $('#fins').innerHTML=r.fin.length?r.fin.sort((x,y)=>y.end.localeCompare(x.end)).map(x=>{const dn=daysOf(x);return `<button class="fin" data-open="${esc(x.id)}">${mini(x)}<div><b>${esc(x.title)}</b><div class="sub">${esc(x.author)}${dn?` · ${dn} ${plural(dn,['день','дня','дней'])}`:''}</div></div>${x.rating?icons(x.rating,14):''}</button>`}).join(''):`<p class="sub">За этот период книг не дочитано.</p>`;
+  if(per==='year'){const n=r.fin.length,g=S.settings.goal||0;$('#goal').innerHTML=`<div class="goal"><span>Цель на год:</span><input class="inp" id="goalIn" type="number" min="0" value="${g}"><span class="sub">${g?`${n} из ${g}, ${Math.round(n/g*100)}%`:''}</span></div>${g?`<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,n/g*100)}%"></i></div>`:''}`}else $('#goal').innerHTML='';
+  $('#avgs').innerHTML=SCORES.map(([k,l])=>{const v=r.fin.map(x=>sc(x,k)).filter(Boolean);const av=v.length?v.reduce((s,x)=>s+x,0)/v.length:0;return `<div class="row"><span>${l}</span><div class="bar"><i style="width:${av*20}%"></i></div><b>${av?av.toFixed(1).replace('.',','):'—'}</b></div>`}).join('');
+  const inP=books().filter(x=>r.fin.includes(x)||r.ss.some(s=>s.bookId===x.id));
+  const fm={};for(const x of inP){const k=x.format==='paper'&&x.binding?FMT.paper+', '+x.binding.toLowerCase():FMT[x.format]||'Другое';fm[k]=(fm[k]||0)+1}
+  const fe=Object.entries(fm).sort((x,y)=>y[1]-x[1]),fx=Math.max(1,...fe.map(x=>x[1]));
+  $('#fmts').innerHTML=fe.length?fe.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="bar"><i style="width:${v/fx*100}%"></i></div><b>${v}</b></div>`).join(''):'<p class="sub">Нет книг за период.</p>';
+  $('#yearHeat').hidden=per!=='year';
+  if(per==='year'){const st=monday(a),w=Math.ceil((diffD(ds(st),ds(b))+1)/7),A=ds(a),B=ds(b);heat($('#heatYear'),st,w,d=>d>=A&&d<=B)}
+}
+
+/* ---------- book card: notebook page ---------- */
+let openId=null;
+function renderBook(){
+  const b=S.books[openId];if(!b){$('#dBook').close();return}
+  const p=readPages(b),pc=b.pages?Math.round(p/b.pages*100):0,dn=daysOf(b);
+  const ss=sessions().filter(s=>s.bookId===b.id),tm=ss.reduce((a,s)=>a+dur(s.from,s.to),0);
+  const dots=k=>{const v=sc(b,k);return `<div class="dots">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=v?'on':''}" data-sc="${k}" data-v="${i}" aria-label="${i} из 5"><i></i></button>`).join('')}</div>`};
+  $('#dBookIn').innerHTML=`<div class="dh"><select class="inp" id="bStatus" style="width:auto;min-height:40px">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v}</option>`).join('')}</select><div style="display:flex;gap:6px"><button class="btn sm soft" data-edit="${esc(b.id)}">Редактировать</button><button class="ib" data-close aria-label="Закрыть">✕</button></div></div>
+  <div class="nb">
+    <div class="nbt"><div>${cover(b,b.title.length>30?15:19)}</div><div>
+      <div class="fld"><div class="lb">Автор:</div><div class="vl">${esc(b.author)||'&nbsp;'}</div></div>
+      <div class="fld"><div class="lb">Название:</div><div class="vl">${esc(b.title)}</div></div>
+      <div class="fld"><div class="lb">Жанр:</div><div class="vl">${esc(b.genre)||'&nbsp;'}</div></div>
+      <div class="fld"><div class="lb">Моя оценка:</div><div id="rateBox" style="margin-left:-3px">${icons(b.rating||0,28,true)}</div></div>
+      <div class="nbmeta">${b.format?`<span class="tag">${FMT[b.format]}</span>`:''}${b.format==='paper'&&b.binding?`<span class="tag">${esc(b.binding)}</span>`:''}${b.pages?`<span class="tag">${+b.pages} стр.</span>`:''}</div>
+    </div></div>
+    <div class="nbs"><div class="lb">Коротко о книге</div><textarea class="ta" id="bAnn" placeholder="О чём эта книга, в паре строк">${esc(b.annotation||'')}</textarea></div>
+    <div class="nbq">
+      <div class="nbs"><div class="lb">Цитаты</div><textarea class="ta" id="bQ" style="min-height:170px" placeholder="Строки, которые хочется сохранить">${esc(b.quotes||'')}</textarea></div>
+      <div class="stk">${b.status==='done'?`<h4>Как мне книга</h4>${SCORES.map(([k,l])=>`<div class="sc"><span>${l}</span>${dots(k)}</div>`).join('')}`:`<h4>Как мне книга</h4><p>Сюжет, герои и эмоциональность можно будет оценить, когда дочитаете.</p>`}</div>
+    </div>
+    <div class="nbs"><div class="lb">Мои впечатления</div><textarea class="ta" id="bImp" style="min-height:130px" placeholder="Что почувствовала, что запомнилось, кому посоветую">${esc(b.impressions||'')}</textarea></div>
+    <div class="nbs"><div class="lb" style="margin-bottom:8px">Даты чтения</div>
+      <div class="dates"><label>Начала<input class="inp" type="date" id="bStart" value="${esc(b.start||'')}"></label><label>Дочитала<input class="inp" type="date" id="bEnd" value="${esc(b.end||'')}"></label><div style="padding-bottom:10px">${dn?`<span class="daysn">${dn} ${plural(dn,['день','дня','дней'])}</span> <span class="sub">${b.status==='done'?'с книгой':'читаю'}</span>`:'<span class="sub">Укажите даты, и я посчитаю дни</span>'}</div></div>
+      ${b.pages?`<div class="bar" style="margin-top:12px"><i style="width:${pc}%"></i></div><div class="pmeta"><span>${p} из ${+b.pages} стр.</span><span>${pc}%</span></div>`:''}
+    </div>
+    <div class="nbs"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div class="lb">Сессии чтения</div><div style="display:flex;gap:8px;flex-wrap:wrap">${b.status!=='done'&&b.status!=='dropped'?tBtn(b.id).replace('tbtn','tbtn btn sm').replace('margin-top','x'):''}<button class="btn sm pri" data-log="${esc(b.id)}">Записать чтение</button></div></div>
+      <p class="sub" style="font-family:Nunito,sans-serif;margin:6px 0">${ss.length?`${ss.length} ${plural(ss.length,['сессия','сессии','сессий'])}, ${fmtMin(tm)}`:'Пока нет записей.'}</p>
+      ${ss.slice(0,40).map(s=>`<div class="ses" style="grid-template-columns:minmax(0,1fr) auto auto"><div><b>${dLong(s.date)}</b><div class="tm">${esc(s.from)}–${esc(s.to)} · ${fmtMin(dur(s.from,s.to))}</div></div><div class="pg">${+s.pages||0} стр.</div><div class="acts"><button class="ib" data-es="${esc(s.id)}" aria-label="Изменить">✎</button><button class="ib" data-ds="${esc(s.id)}" aria-label="Удалить">✕</button></div></div>`).join('')}
+    </div>
+    <div style="margin-top:24px"><button class="btn sm dan" data-delbook="${esc(b.id)}">Удалить книгу</button></div>
+  </div>`;
+}
+function openBook(id){openId=id;renderBook();const d=$('#dBook');if(!d.open)d.showModal();d.scrollTop=0}
+function patchBook(ch){const b=S.books[openId];if(!b)return;const n={...b,...ch};if(JSON.stringify(n)===JSON.stringify(b))return;put('books',n)}
+
+/* ---------- edit form ---------- */
+let editCover=null;
+function openEdit(id){
+  const b=id?S.books[id]:{title:'',author:'',pages:'',format:'paper',binding:BIND[0],status:'want',genre:'',start:'',end:'',annotation:''};
+  editCover=b.cover||null;
+  $('#fEdit').innerHTML=`<div class="dh"><h3>${id?'Редактировать книгу':'Новая книга'}</h3><button type="button" class="ib" data-close aria-label="Закрыть">✕</button></div><div class="db form">
+  <label class="full">Название<input class="inp" id="eT" required value="${esc(b.title)}"></label>
+  <label>Автор<input class="inp" id="eA" value="${esc(b.author)}"></label>
+  <label>Страниц<input class="inp" id="eP" type="number" min="1" inputmode="numeric" value="${esc(b.pages)}"></label>
+  <div class="full upl"><div id="eCov">${cover({...b,cover:editCover,title:b.title||'Обложка'})}</div><div><label style="display:inline-flex;align-items:center" class="btn sm soft" for="eFile">Загрузить обложку</label><input id="eFile" type="file" accept="image/*" hidden> <button type="button" class="btn sm" id="eNoCov">Без картинки</button><p class="hint">Фото или скриншот обложки. Без картинки будет пастельная обложка с названием.</p></div></div>
+  <div class="full"><div style="font-size:14px;font-weight:700;margin-bottom:6px">Формат</div><div class="radios">${Object.entries(FMT).map(([k,v])=>`<label><input type="radio" name="eF" value="${k}" ${b.format===k?'checked':''}>${v}</label>`).join('')}</div></div>
+  <label id="eBW">Переплёт<select class="inp" id="eB">${BIND.map(x=>`<option ${b.binding===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label>Жанр<input class="inp" id="eG" value="${esc(b.genre||'')}" placeholder="Роман, фэнтези, нон-фикшн"></label>
+  <label>Статус<select class="inp" id="eS">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Начала<input class="inp" id="eSt" type="date" value="${esc(b.start||'')}"></label>
+  <label>Дочитала<input class="inp" id="eEn" type="date" value="${esc(b.end||'')}"></label>
+  ${id?'':`<label class="full">Коротко о книге<textarea class="inp" id="eAn" placeholder="О чём эта книга">${esc(b.annotation||'')}</textarea></label>`}
+  </div><div class="df"><button type="button" class="btn soft" data-close>Отмена</button><button class="btn pri">${id?'Сохранить':'Добавить на полку'}</button></div>`;
+  const sync=()=>{$('#eBW').style.display=$('input[name=eF]:checked')?.value==='paper'?'':'none'};sync();
+  $('#fEdit').onchange=e=>{if(e.target.name==='eF')sync()};
+  $('#eNoCov').onclick=()=>{editCover=null;$('#eCov').innerHTML=cover({title:$('#eT').value||'Обложка',author:$('#eA').value})};
+  $('#eFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/im.height,320/im.width);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);editCover=c.toDataURL('image/jpeg',.82);$('#eCov').innerHTML=cover({title:'',cover:editCover})};im.onerror=()=>toast('Не получилось открыть картинку');im.src=r.result};r.readAsDataURL(f)};
+  $('#fEdit').onsubmit=e=>{e.preventDefault();const t=$('#eT').value.trim();if(!t){$('#eT').focus();return}
+    const st=$('#eS').value;let start=$('#eSt').value,end=$('#eEn').value;
+    if(st==='reading'&&!start)start=today();if(st==='done'&&!end)end=today();
+    const n={...(id?S.books[id]:{id:uid('b-'),kind:'book',created:Date.now(),rating:0,scores:{},scale5:true,impressions:'',quotes:''}),title:t,author:$('#eA').value.trim(),pages:Math.max(0,parseInt($('#eP').value)||0),cover:editCover,format:$('input[name=eF]:checked')?.value||'paper',binding:$('#eB').value,genre:$('#eG').value.trim(),status:st,start,end};
+    if(!id)n.annotation=$('#eAn').value;
+    if(okDate(n.start)&&okDate(n.end)&&n.end<n.start){toast('Дата окончания раньше начала');return}
+    put('books',n);$('#dEdit').close();if(id&&$('#dBook').open)renderBook();else if(!id)toast('Книга на полке')};
+  $('#dEdit').showModal();
+}
+
+/* ---------- log form ---------- */
+function openLog(bookId,sid,pre){
+  const s=sid?S.sessions[sid]:pre||null;
+  const list=books().filter(b=>b.status!=='done'||b.id===bookId||(s&&b.id===s.bookId)).sort((a,b)=>(a.status==='reading'?0:1)-(b.status==='reading'?0:1)||a.title.localeCompare(b.title,'ru'));
+  if(!list.length){toast('Сначала добавьте книгу');openEdit();return}
+  const now=new Date(),to=pad(now.getHours())+':'+pad(now.getMinutes()),fr=new Date(now-30*6e4),from=pad(fr.getHours())+':'+pad(fr.getMinutes());
+  const sel=(s&&s.bookId)||bookId||list[0].id;
+  $('#fLog').innerHTML=`<div class="dh"><h3>${pre?'Засекла '+fmtMin(Math.max(1,Math.round(pre.ms/6e4)))+'. Сколько страниц?':s?'Изменить запись':'Записать чтение'}</h3><button type="button" class="ib" data-close aria-label="Закрыть">✕</button></div><div class="db form">
+  <label class="full">Книга<select class="inp" id="lB">${list.map(b=>`<option value="${esc(b.id)}" ${b.id===sel?'selected':''}>${esc(b.title)}${b.author?' · '+esc(b.author):''}</option>`).join('')}</select></label>
+  <label>Дата<input class="inp" type="date" id="lD" value="${esc(s?s.date:today())}" max="${today()}"></label>
+  <label>Страниц прочитано<input class="inp" type="number" min="0" inputmode="numeric" id="lP" value="${esc(s?s.pages:'')}" placeholder="например, 35"></label>
+  <label>С<input class="inp" type="time" id="lF" value="${esc(s?s.from:from)}"></label>
+  <label>До<input class="inp" type="time" id="lT" value="${esc(s?s.to:to)}"></label>
+  <p class="full hint" id="lDur" style="margin:0"></p>
+  <label class="full">Заметка<input class="inp" id="lN" value="${esc(s?.note||'')}" placeholder="Необязательно: где читала, мысль, глава"></label>
+  ${sid?'':'<label class="full check"><input type="checkbox" id="lDone"> Я дочитала эту книгу</label>'}
+  </div><div class="df"><button type="button" class="btn soft" data-close>Отмена</button><button class="btn pri">Сохранить</button></div>`;
+  const upd=()=>{const d=dur($('#lF').value,$('#lT').value),p=+$('#lP').value||0;$('#lDur').textContent=d?`${fmtMin(d)}${p?`, это ${Math.round(p/d*60)} стр. в час`:''}`:''};upd();
+  $('#fLog').oninput=upd;
+  $('#fLog').onsubmit=e=>{e.preventDefault();const p=parseInt($('#lP').value);if(!(p>=0)){$('#lP').focus();return}
+    const n={...(sid?s:{id:uid('s-'),kind:'session'}),bookId:$('#lB').value,date:$('#lD').value||today(),from:$('#lF').value||'00:00',to:$('#lT').value||'00:00',pages:p,note:$('#lN').value.trim()};
+    put('sessions',n);if(pre)put('settings',{...S.settings,timer:null});
+    const b=S.books[n.bookId];if(b){const ch={};if(b.status==='want')ch.status='reading';if(!b.start||b.start>n.date)ch.start=n.date;if($('#lDone')?.checked){ch.status='done';ch.end=n.date}if(Object.keys(ch).length)put('books',{...b,...ch})}
+    $('#dLog').close();if($('#dBook').open)renderBook();toast(sid?'Запись обновлена':'Записано: '+p+' стр.')};
+  $('#dLog').showModal();if(pre)setTimeout(()=>$('#lP').focus(),50);
+}
+
+function ask(t,cb){$('#askT').textContent=t;const d=$('#dAsk');$('#askYes').onclick=()=>{d.close();cb()};$('#askNo').onclick=()=>d.close();d.showModal()}
+
+/* ---------- render & routing ---------- */
+function render(){
+  $('#demoBar').hidden=!S.demo;showTimer();
+  if(view==='shelf')renderShelf();else if(view==='diary')renderDiary();else renderStats();
+  const dB=$('#dBook'),ae=document.activeElement;
+  if(dB.open&&!(dB.contains(ae)&&ae.matches('textarea,input,select')))renderBook();
+}
+function route(){const h=location.hash.slice(1);view=['shelf','diary','stats'].includes(h)?h:'shelf';document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));render()}
+addEventListener('hashchange',route);
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-timer],[data-goal],button,[data-open],#cal');if(!t)return;const D=t.dataset;
+  if(D.goal){per='year';anchor=today();if(location.hash!=='#stats')location.hash='stats';else renderStats();setTimeout(()=>{const g=$('#goalIn');if(g){g.scrollIntoView({block:'center'});g.focus();g.select()}},120);return}
+  if(D.timer){e.stopPropagation();startTimer(D.timer);return}
+  if(D.cal){const d=new Date(calM);d.setMonth(d.getMonth()+(+D.cal));calM=d;renderHome();return}
+  if(t.id==='cal'){toggleChart($('#chartBox').hidden);return}
+  if(D.log!==undefined){openLog(D.log);return}
+  if(D.open){openBook(D.open);return}
+  if(D.close!==undefined){t.closest('dialog').close();return}
+  if(D.more){shown[D.more]=999;renderShelf();return}
+  if(D.p){per=D.p;renderStats();return}
+  if(D.edit){openEdit(D.edit);return}
+  if(D.rate){const v=+D.rate;patchBook({rating:S.books[openId].rating===v?0:v});return}
+  if(D.sc){const b=S.books[openId],v=+D.v,cur={};for(const[k]of SCORES)cur[k]=sc(b,k);cur[D.sc]=cur[D.sc]===v?0:v;patchBook({scale5:true,scores:cur});return}
+  if(D.es){openLog(null,D.es);return}
+  if(D.ds){ask('Удалить эту запись о чтении?',()=>del('sessions',D.ds));return}
+  if(D.delbook){const n=sessions().filter(s=>s.bookId===D.delbook).length;ask(`Удалить книгу${n?` и ${n} ${plural(n,['запись','записи','записей'])} о чтении`:''}?`,()=>{for(const s of sessions())if(s.bookId===D.delbook)del('sessions',s.id);del('books',D.delbook);$('#dBook').close()});return}
+  if(t.id==='moreDays'){diaryN+=21;renderDiary()}
+});
+$('#cal').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='cal'){e.preventDefault();toggleChart($('#chartBox').hidden)}});
+$('#lcClose').onclick=()=>toggleChart(false);
+$('#tmPause').onclick=pauseTimer;$('#tmStop').onclick=stopTimer;
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('[data-timer]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();startTimer(t.dataset.timer)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)showTimer()});
+$('#dBook').addEventListener('change',e=>{const id=e.target.id;
+  if(id==='bAnn')patchBook({annotation:e.target.value});
+  if(id==='bImp')patchBook({impressions:e.target.value});
+  if(id==='bQ')patchBook({quotes:e.target.value});
+  if(id==='bStart'||id==='bEnd'){const s=$('#bStart').value,en=$('#bEnd').value;if(s&&en&&en<s){toast('Дата окончания раньше начала');renderBook();return}patchBook({start:s,end:en});renderBook()}
+  if(id==='bStatus'){const v=e.target.value,b=S.books[openId],ch={status:v};if(v==='done'&&!b.end)ch.end=today();if(v==='reading'&&!b.start)ch.start=today();patchBook(ch);renderBook()}
+});
+$('#dBook').addEventListener('close',()=>{const b=S.books[openId];if(b){const ch={};for(const[i,f]of[['bAnn','annotation'],['bImp','impressions'],['bQ','quotes']]){const el=document.getElementById(i);if(el&&el.value!==(b[f]||''))ch[f]=el.value}if(Object.keys(ch).length)patchBook(ch)}openId=null});
+$('#addBook').onclick=()=>openEdit();
+$('#logBtn').onclick=()=>openLog();
+$('#clearDemo').onclick=()=>{clearDemo();put('settings',{...S.settings,noDemo:true});toast('Полка готова для ваших книг')};
+$('#q').oninput=renderShelf;$('#sort').onchange=renderShelf;
+$('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);$('#ptoday').onclick=()=>{anchor=today();renderStats()};
+document.addEventListener('change',e=>{if(e.target.id==='goalIn'){const g=Math.max(0,parseInt(e.target.value)||0);if(g!==S.settings.goal)put('settings',{...S.settings,goal:g,goalSet:true})}});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==='stats')renderStats()},150)});
+
+/* ---------- sample shelf (shown only while nothing is saved) ---------- */
+function demo(){
+  const T=new Date(),D=n=>ds(addD(T,n));let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const B=[
+    ['db-1','Мастер и Маргарита','Михаил Булгаков',480,'paper','Твёрдый переплёт','Классика','done',-58,-42,5,{plot:5,chars:5,emo:5},'Сатана со свитой посещает Москву 1930-х, а рядом идёт роман мастера о Понтии Пилате.','Перечитывала спустя десять лет и увидела совсем другую книгу. Глава про бал невероятная.','«Никогда и ничего не просите! Никогда и ничего, и в особенности у тех, кто сильнее вас».'],
+    ['db-2','Цирцея','Мадлен Миллер',416,'ebook','','Мифология','done',-39,-28,4,{plot:4,chars:5,emo:4},'История нимфы Цирцеи, дочери Гелиоса, изгнанной на остров Ээя.','Тихая, медленная и очень тёплая. Цирцея взрослеет вместе с читателем.',''],
+    ['db-3','Норвежский лес','Харуки Мураками',400,'paper','Мягкая обложка','Роман','done',-26,-15,4,{plot:3,chars:4,emo:5},'Тору вспоминает студенческие годы в Токио конца шестидесятых и двух девушек.','Грустная и красивая. Читала по вечерам, и это было правильно.',''],
+    ['db-4','Щегол','Донна Тартт',832,'paper','Твёрдый переплёт','Роман','reading',-13,'',0,{},'Мальчик выживает при взрыве в музее и уносит с собой маленькую картину.','',''],
+    ['db-5','Сто лет одиночества','Габриэль Гарсиа Маркес',480,'ebook','','Магический реализм','reading',-5,'',0,{},'Семь поколений семьи Буэндиа в вымышленном городке Макондо.','',''],
+    ['db-6','Маленькая жизнь','Ханья Янагихара',736,'paper','Твёрдый переплёт','Роман','want','','',0,{},'','',''],
+    ['db-7','Дом, в котором…','Мариам Петросян',960,'paper','Твёрдый переплёт','Роман','want','','',0,{},'','',''],
+    ['db-8','Ходячий замок','Диана Уинн Джонс',320,'paper','Твёрдый переплёт','Сказка','want','','',0,{},'','','']];
+  S.books={};S.sessions={};
+  B.forEach((x,i)=>{S.books[x[0]]={id:x[0],kind:'book',title:x[1],author:x[2],pages:x[3],format:x[4],binding:x[5],genre:x[6],status:x[7],start:x[8]===''?'':D(x[8]),end:x[9]===''?'':D(x[9]),rating:x[10],scores:x[11],scale5:true,annotation:x[12],impressions:x[13],quotes:x[14],cover:null,created:100-i}});
+  let k=0;
+  for(let n=-58;n<=0;n++){
+    const on=B.filter(x=>x[8]!==''&&n>=x[8]&&(x[9]===''||n<=x[9]));if(!on.length||(n<0&&rnd()<.15))continue;
+    const reps=rnd()<.25?2:1;
+    for(let r=0;r<reps;r++){const b=on[Math.abs(n+r)%on.length],ev=n===0?false:(r===1||rnd()<.7);const st=ev?1230+Math.floor(rnd()*100):445+Math.floor(rnd()*40);const p=12+Math.floor(rnd()*45);const d=Math.round(p*(1.4+rnd()*.6));const en=st+d;
+      const sid='ds-'+(k++);S.sessions[sid]={id:sid,kind:'session',bookId:b[0],date:D(n),from:pad(Math.floor(st/60)%24)+':'+pad(st%60),to:pad(Math.floor(en/60)%24)+':'+pad(en%60),pages:p,note:''}}
+  }
+  S.demo=true;
+}
+
+/* ---------- backup & transfer ---------- */
+function payload(){return JSON.stringify({app:'moya-knizhnaya-polka',v:1,exported:new Date().toISOString(),books:S.books,sessions:S.sessions,settings:{goal:S.settings.goal}})}
+const fileName=()=>'knizhnaya-polka-'+today()+'.json';
+function dataInfo(){const nb=S.demo?0:books().length,ns=S.demo?0:Object.keys(S.sessions).length;$('#dataInfo').textContent=S.demo?'Сейчас на полке только пример, сохранять пока нечего.':`На полке ${nb} ${plural(nb,['книга','книги','книг'])} и ${ns} ${plural(ns,['запись','записи','записей'])} о чтении.${S.settings.lastBackup?' Последняя копия: '+dLong(S.settings.lastBackup)+'.':''}`}
+const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_.~:@+-]{1,120}$/.test(v)&&v!=='settings';
+async function importData(txt){
+  let o;try{o=JSON.parse(txt)}catch(e){toast('Не получилось прочитать копию');return}
+  if(!o||typeof o!=='object'||typeof o.books!=='object'){toast('Это не похоже на копию полки');return}
+  const bs=Object.values(o.books||{}).filter(b=>b&&okId(b.id)&&typeof b.title==='string').map(b=>({...b,kind:'book',cover:typeof b.cover==='string'&&b.cover.startsWith('data:image/')?b.cover:null}));
+  const ids=new Set([...bs.map(b=>b.id),...Object.keys(S.demo?{}:S.books)]);
+  const ss=Object.values(o.sessions||{}).filter(x=>x&&okId(x.id)&&ids.has(x.bookId)&&okDate(x.date)).map(x=>({...x,kind:'session'}));
+  if(!bs.length&&!ss.length){toast('В копии нет книг');return}
+  if(S.demo){S.books={};S.sessions={};S.demo=false}
+  for(const b of bs)S.books[b.id]=b;for(const x of ss)S.sessions[x.id]=x;
+  if(o.settings&&+o.settings.goal>=0&&!S.settings.goalSet)S.settings={...S.settings,goal:+o.settings.goal};
+  render();dataInfo();if(bs.length+ss.length>20)toast('Сохраняю, это займёт несколько секунд…');
+  await persistMany([...bs,...ss]);
+  toast(`Загружено: ${bs.length} ${plural(bs.length,['книга','книги','книг'])}, ${ss.length} ${plural(ss.length,['запись','записи','записей'])}`);
+}
+$('#dataBtn').onclick=()=>{dataInfo();$('#imText').value='';$('#dData').showModal()};
+$('#exCopy').onclick=async()=>{if(S.demo){toast('Пока нечего сохранять');return}try{await navigator.clipboard.writeText(payload());toast('Скопировано, вставьте в приложении');markBackup()}catch(e){toast('Не получилось скопировать')}};
+$('#exFile').onclick=async()=>{if(S.demo){toast('Пока нечего сохранять');return}if(await saveFile(fileName(),payload()))markBackup()};
+$('#imFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importData(String(r.result));r.readAsText(f);e.target.value=''};
+$('#imGo').onclick=()=>{const t=$('#imText').value.trim();if(t)importData(t);else $('#imText').focus()};
+function markBackup(){put('settings',{...S.settings,lastBackup:today()});dataInfo();backupDue()}
+/*SAVEFILE*/
+async function saveFile(name,text){const blob=new Blob([text],{type:'application/json'});
+  try{const file=new File([blob],name,{type:'application/json'});if(/iPhone|iPad|iPod|Android/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Копия книжной полки'});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Файл сохранён в «Загрузки»');return true}
+async function persistMany(){lsPut()}
+/*ENDSAVEFILE*/
+
+/* ---------- boot ---------- */
+/*BOOT*/
+const DBN='knizhnaya-polka',ST='kv';let idbP=null;
+const getDB=()=>idbP||(idbP=new Promise((res,rej)=>{const q=indexedDB.open(DBN,1);q.onupgradeneeded=()=>q.result.createObjectStore(ST);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
+async function idbGet(){const d=await getDB();return new Promise((res,rej)=>{const q=d.transaction(ST).objectStore(ST).get('state');q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}
+let saveT=null;
+async function writeNow(){saveT=null;const data={books:S.books,sessions:S.sessions,settings:S.settings};
+  try{const d=await getDB();await new Promise((res,rej)=>{const tx=d.transaction(ST,'readwrite');tx.objectStore(ST).put(data,'state');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
+  catch(e){try{localStorage.setItem(LS,JSON.stringify(data))}catch(e2){toast('Не удалось сохранить на устройстве: освободите место')}}}
+function idbSave(){clearTimeout(saveT);saveT=setTimeout(writeNow,200)}
+const flush=()=>{if(saveT){clearTimeout(saveT);writeNow()}};
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+function backupDue(){const b=$('#dataBtn');const due=!S.demo&&books().length>0&&(!S.settings.lastBackup||diffD(S.settings.lastBackup,today())>14);b.classList.toggle('due',due);b.title=due?'Давно не было копии':''}
+(async()=>{
+  let st=null;try{st=await idbGet()}catch(e){}
+  if(!st)st=lsGet();
+  if(st&&(Object.keys(st.books||{}).length||Object.keys(st.sessions||{}).length)){S.books=st.books||{};S.sessions=st.sessions||{};S.settings={...S.settings,...(st.settings||{})};S.demo=false}
+  else{if(st&&st.settings)S.settings={...S.settings,...st.settings};if(S.settings.noDemo)S.demo=false;else demo()}
+  route();backupDue();
+  $('#sync').textContent='Хранится на этом устройстве, работает без интернета';
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+})();
+const _render=render;
+/* install hint */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let deferred=null;
+const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const hideInstall=()=>{try{return localStorage.getItem('polka.noInstall')==='1'}catch(e){return false}};
+if(!standalone&&!hideInstall()){
+  if(iOS){$('#installText').textContent='Чтобы полка стала приложением: в Safari нажмите «Поделиться», затем «На экран „Домой“».';$('#installBar').hidden=false}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installText').textContent='Поставьте полку на главный экран, и она будет открываться как приложение, даже без интернета.';$('#installBtn').hidden=false;$('#installBar').hidden=false});
+}
+$('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#installBar').hidden=true};
+$('#installNo').onclick=()=>{$('#installBar').hidden=true;try{localStorage.setItem('polka.noInstall','1')}catch(e){}};
+addEventListener('appinstalled',()=>{$('#installBar').hidden=true});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/*ENDBOOT*/
+}
+</script>
+</body>
+</html>
