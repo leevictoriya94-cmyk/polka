@@ -320,6 +320,15 @@ input.rbx{min-height:38px;padding:4px 10px}
 .mini-st b{display:block;font-weight:400;font-size:16px;line-height:1.1}
 .mini-st small{font-size:12px;color:var(--muted)}
 @media(max-width:600px){.hdeco{width:92px;height:66px}.hdeco .bk{width:72px;height:56px}.hdeco .ct{right:50px;width:30px;height:35px}.row2{grid-template-columns:24px 7.2em minmax(0,1fr)}.rv{padding:14px 14px 22px}}
+.fsearch{background:var(--lav2);border-radius:20px;padding:12px 14px 6px}
+.fsearch .pill{background:var(--card);margin-bottom:8px}
+.srow{display:flex;gap:8px}.srow .inp{flex:1;min-width:0;background:var(--card)}
+.sres{display:grid;gap:8px;margin-top:10px}.sres:empty{display:none}
+.sr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}
+.sr.on{border-color:var(--vio);box-shadow:0 0 0 2px var(--lav)}
+.sr img,.sr .nc{width:44px;height:64px;object-fit:cover;border-radius:6px;background:var(--sand);display:block}
+.sr b{display:block;font-weight:700;line-height:1.3}.sr small{color:var(--muted);font-size:13px}
+.orline{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:2px 0}.orline::before,.orline::after{content:"";flex:1;border-top:1.5px dashed var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -655,6 +664,7 @@ function openEdit(id){
   const b=id?S.books[id]:{title:'',author:'',pages:'',format:'paper',binding:BIND[0],status:'want',genre:'',start:'',end:'',annotation:''};
   editCover=b.cover||null;
   $('#fEdit').innerHTML=`<div class="dh"><h3>${id?'Редактировать книгу':'Новая книга'}</h3><button type="button" class="ib" data-close aria-label="Закрыть">✕</button></div><div class="db form">
+  ${id?'':`<div class="full fsearch"><span class="pill">найти книгу</span><div class="srow"><input class="inp" id="eQ" placeholder="Название, автор или ISBN" enterkeyhint="search" autocomplete="off"><button type="button" class="btn sm pri" id="eFind">Найти</button></div><div id="eRes" class="sres" aria-live="polite"></div><p class="hint" id="eHint">${FIND_HINT}</p></div><p class="full orline"><span>или заполните сама</span></p>`}
   <label class="full">Название<input class="inp" id="eT" required value="${esc(b.title)}"></label>
   <label>Автор<input class="inp" id="eA" value="${esc(b.author)}"></label>
   <label>Страниц<input class="inp" id="eP" type="number" min="1" inputmode="numeric" value="${esc(b.pages)}"></label>
@@ -669,6 +679,20 @@ function openEdit(id){
   </div><div class="df"><button type="button" class="btn soft" data-close>Отмена</button><button class="btn pri">${id?'Сохранить':'Добавить на полку'}</button></div>`;
   const sync=()=>{$('#eBW').style.display=$('input[name=eF]:checked')?.value==='paper'?'':'none'};sync();
   $('#fEdit').onchange=e=>{if(e.target.name==='eF')sync()};
+  if(!id){let found=[],busy=0;const res=$('#eRes');
+    const go=async()=>{const q=$('#eQ').value.trim();if(q.length<2){$('#eQ').focus();return}if(busy)return;busy=1;$('#eFind').disabled=true;
+      res.innerHTML='<p class="hint">Ищу книгу… это может занять до полуминуты</p>';
+      $('#eHint').hidden=true;try{found=await findBooks(q);
+        res.innerHTML=found.length?found.map((x,i)=>`<button type="button" class="sr" data-pick="${i}">${x.cover&&FIND_COVERS?`<img src="${esc(x.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nc'}))">`:'<span class="nc"></span>'}<span><b>${esc(x.title)}</b><small>${[x.author,x.year||'',x.pages?x.pages+' стр.':'',x.publisher].filter(Boolean).map(esc).join(' · ')}</small></span></button>`).join('')+'<p class="hint">Нажмите на подходящую книгу, поля ниже заполнятся сами. Проверьте их перед сохранением.</p>':'<p class="hint">Ничего не нашлось. Попробуйте иначе написать название или добавьте книгу вручную.</p>'}
+      catch(e){res.innerHTML=`<p class="hint">${esc(e&&e.userMsg||'Не получилось найти, попробуйте ещё раз или заполните вручную.')}</p>`}
+      busy=0;$('#eFind').disabled=false};
+    $('#eFind').onclick=go;$('#eQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+    res.onclick=async e=>{const t=e.target.closest('[data-pick]');if(!t)return;const x=found[+t.dataset.pick];if(!x)return;
+      res.querySelectorAll('.sr').forEach(b=>b.classList.toggle('on',b===t));
+      $('#eT').value=x.title;$('#eA').value=x.author||'';if(x.pages)$('#eP').value=x.pages;if(x.genre)$('#eG').value=x.genre;if(x.annotation&&$('#eAn'))$('#eAn').value=x.annotation;
+      editCover=null;$('#eCov').innerHTML=cover({title:x.title,author:x.author});
+      if(FIND_COVERS&&x.cover){const c=await loadCover(x.cover,x.isbn);if(c&&$('#eT').value===x.title){editCover=c;$('#eCov').innerHTML=cover({title:'',cover:c})}else if(!c)toast('Обложку не удалось скачать, можно загрузить свою')}
+      $('#eT').scrollIntoView({block:'center',behavior:'smooth'})}}
   $('#eNoCov').onclick=()=>{editCover=null;$('#eCov').innerHTML=cover({title:$('#eT').value||'Обложка',author:$('#eA').value})};
   $('#eFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/im.height,320/im.width);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);editCover=c.toDataURL('image/jpeg',.82);$('#eCov').innerHTML=cover({title:'',cover:editCover})};im.onerror=()=>toast('Не получилось открыть картинку');im.src=r.result};r.readAsDataURL(f)};
   $('#fEdit').onsubmit=e=>{e.preventDefault();const t=$('#eT').value.trim();if(!t){$('#eT').focus();return}
@@ -813,6 +837,21 @@ $('#exFile').onclick=async()=>{if(S.demo){toast('Пока нечего сохр�
 $('#imFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importData(String(r.result));r.readAsText(f);e.target.value=''};
 $('#imGo').onclick=()=>{const t=$('#imText').value.trim();if(t)importData(t);else $('#imText').focus()};
 function markBackup(){put('settings',{...S.settings,lastBackup:today()});dataInfo()}
+/* ---------- book search ---------- */
+const clipT=(t,n)=>{t=String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();if(t.length<=n)return t;const c=t.slice(0,n),i=Math.max(c.lastIndexOf('. '),c.lastIndexOf('! '),c.lastIndexOf('? '));return i>n*.5?c.slice(0,i+1):c.replace(/\s+\S*$/,'')+'…'};
+function normBook(x){x=x&&typeof x==='object'?x:{};const n=v=>{v=parseInt(v);return v>0&&v<10000?v:0};
+  const cv=String(x.cover||'');return {title:clipT(x.title,160),author:clipT(Array.isArray(x.author)?x.author.join(', '):x.author,120),genre:clipT(x.genre,40),pages:n(x.pages),year:n(x.year),publisher:clipT(x.publisher,60),annotation:clipT(x.annotation,600),cover:/^https:\/\//.test(cv)?cv:'',isbn:String(x.isbn||'').replace(/[^0-9X]/gi,'').slice(0,13)}}
+/*FIND*/
+const FIND_COVERS=false,FIND_HINT='Claude поищет книгу в интернете и заполнит название, автора, жанр, страницы и аннотацию. Обложку загрузите сама.';
+async function loadCover(){return null}
+async function findBooks(q){
+  const sm=await claude.use('sample');if(!sm)throw {userMsg:'Поиск здесь недоступен, заполните вручную.'};
+  let web=false;try{web=!!(await sm.limits()).webSearch}catch(e){}
+  const prompt=`Пользователь ищет книгу, чтобы добавить её в свой читательский дневник. Запрос: «${q.replace(/[«»]/g,'"').slice(0,200)}». ${web?'Найди её в интернете (книжные магазины и сервисы: livelib.ru, labirint.ru, chitai-gorod.ru, ozon.ru, сайты издательств).':'Ответь по своим знаниям.'} Нужны издания на русском языке, если они есть. Верни ТОЛЬКО JSON-массив до 5 разных изданий или книг, самые подходящие первыми. Каждый элемент: {"title":"название на русском","author":"Имя Фамилия","genre":"жанр одним-двумя словами по-русски","pages":число страниц печатного издания или 0,"year":год издания или 0,"publisher":"издательство или пустая строка","isbn":"ISBN или пустая строка","annotation":"аннотация в 1–3 предложения по-русски, без спойлеров"}. Ничего не выдумывай: если не уверена в числе страниц или годе, ставь 0. Если ничего не нашла, верни [].`;
+  let v;try{v=await sm.json(prompt,{webSearch:web})}catch(e){throw {userMsg:e&&e.code==='rate_limited'?'Слишком много поисков подряд, попробуйте через минуту.':e&&e.code==='not_granted'?'Поиск не разрешён. Его можно разрешить при следующем нажатии «Найти».':'Не получилось найти, попробуйте ещё раз или заполните вручную.'}}
+  const arr=Array.isArray(v)?v:v&&Array.isArray(v.books)?v.books:v&&Array.isArray(v.results)?v.results:[];
+  return arr.map(normBook).filter(x=>x.title).slice(0,5)}
+/*ENDFIND*/
 /*SAVEFILE*/
 async function saveFile(name,text){const dl=await claude.use('downloads');if(!dl){toast('Скачивание здесь недоступно, используйте «Скопировать текстом»');return false}try{await dl.save({filename:name,data:text});return true}catch(e){toast('Файл не сохранён');return false}}
 async function persistMany(list){lsPut();if(backend!=='db')return;let fail=0;for(const x of list){try{await col.doc(x.id).set(JSON.parse(JSON.stringify(x)))}catch(e){fail++}}if(fail)toast('Не все записи сохранились, попробуйте загрузить ещё раз')}

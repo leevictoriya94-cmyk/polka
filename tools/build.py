@@ -33,6 +33,27 @@ async function saveFile(name,text){const blob=new Blob([text],{type:'application
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Файл сохранён в «Загрузки»');return true}
 async function persistMany(){lsPut()}
 '''+s[b:]
+a=s.index('/*FIND*/');b=s.index('/*ENDFIND*/')
+s=s[:a]+r'''/*FIND*/
+const FIND_COVERS=true,FIND_HINT='Ищу в каталогах Google Книги и Open Library: подставлю название, автора, страницы, аннотацию и обложку. Нужен интернет.';
+const GENRES=[[/fantasy/i,'Фэнтези'],[/science fiction/i,'Фантастика'],[/romance/i,'Любовный роман'],[/thriller|suspense/i,'Триллер'],[/mystery|detective/i,'Детектив'],[/horror/i,'Ужасы'],[/young adult/i,'Young adult'],[/juvenile/i,'Детская'],[/comics|graphic novel|manga/i,'Комиксы'],[/biography/i,'Биография'],[/history/i,'История'],[/psychology/i,'Психология'],[/self-help/i,'Саморазвитие'],[/business|economics/i,'Бизнес'],[/science/i,'Научпоп'],[/poetry/i,'Поэзия'],[/fiction/i,'Роман']];
+const genreRu=c=>{c=String(c||'');if(/[а-яё]/i.test(c))return c;for(const[re,v]of GENRES)if(re.test(c))return v;return ''};
+async function loadCover(url,isbn){
+  const tryOne=async u=>{const r=await fetch(u,{mode:'cors'});if(!r.ok)throw 0;const bl=await r.blob();if(bl.size<1200)throw 0;const bm=await createImageBitmap(bl);if(bm.width<40)throw 0;
+    const k=Math.min(1,480/bm.height,320/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)};
+  for(const u of [url,isbn&&`https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false`].filter(Boolean)){try{return await tryOne(u)}catch(e){}}return null}
+async function findBooks(q){
+  if(!navigator.onLine)throw {userMsg:'Нет интернета. Поиск заработает, когда телефон будет в сети, а пока можно заполнить вручную.'};
+  const raw=q.replace(/[-\s]/g,''),isI=/^(97[89])?\d{9}[\dXx]$/.test(raw);const out=[];let ok=0;
+  try{const r=await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=10&printType=books&q='+encodeURIComponent(isI?'isbn:'+raw:q));
+    if(r.ok){ok=1;const j=await r.json();for(const it of j.items||[]){const v=it.volumeInfo||{},il=v.imageLinks||{},ids=v.industryIdentifiers||[];
+      const isbn=(ids.find(x=>x.type==='ISBN_13')||ids.find(x=>x.type==='ISBN_10')||{}).identifier||'';
+      out.push(normBook({title:v.title+(v.subtitle?'. '+v.subtitle:''),author:v.authors||'',pages:v.pageCount,year:parseInt(v.publishedDate),genre:genreRu((v.categories||[])[0]),publisher:v.publisher,annotation:v.description,isbn,cover:(il.thumbnail||il.smallThumbnail||'').replace(/^http:/,'https:').replace('&edge=curl','')}))}}}catch(e){}
+  if(out.length<4){try{const r=await fetch('https://openlibrary.org/search.json?limit=6&fields=title,author_name,number_of_pages_median,first_publish_year,cover_i,isbn,subject&'+(isI?'isbn='+raw:'q='+encodeURIComponent(q)));
+    if(r.ok){ok=1;const j=await r.json();for(const d of j.docs||[])out.push(normBook({title:d.title,author:d.author_name||'',pages:d.number_of_pages_median,year:d.first_publish_year,genre:genreRu((d.subject||[]).join(' ')),isbn:(d.isbn||[])[0]||'',cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`:''}))}}catch(e){}}
+  if(!ok)throw {userMsg:'Каталоги сейчас не отвечают. Попробуйте позже или заполните вручную.'};
+  const seen=new Set();return out.filter(x=>{const k=(x.title+'|'+x.author).toLowerCase();if(!x.title||seen.has(k))return false;seen.add(k);return true}).slice(0,6)}
+/*ENDFIND*/'''+s[b+len('/*ENDFIND*/'):]
 a=s.index('/*BOOT*/');b=s.index('/*ENDBOOT*/')
 s=s[:a]+r'''/*BOOT*/
 const DBN='knizhnaya-polka',ST='kv';let idbP=null;
@@ -92,7 +113,7 @@ open('/home/user/books-pwa/manifest.webmanifest','w').write('''{
   ]
 }
 ''')
-open('/home/user/books-pwa/sw.js','w').write(r'''const V='polka-v4';
+open('/home/user/books-pwa/sw.js','w').write(r'''const V='polka-v5';
 const CORE=['./','index.html','manifest.webmanifest','girl-1.jpg','girl-2.jpg','girl-3.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
