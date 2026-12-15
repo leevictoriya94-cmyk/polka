@@ -21,7 +21,7 @@ r('@media(prefers-reduced-motion:reduce)','''.top{padding-top:max(clamp(20px,3vw
 .wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .install{margin-top:16px;background:var(--sand);border-radius:20px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
 .install[hidden]{display:none}
-#dataBtn.due::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--heart);margin-left:8px;vertical-align:middle}
+#dataBtn{position:relative}#dataBtn.due::after{content:"";position:absolute;top:1px;left:calc(50% + 10px);width:11px;height:11px;border-radius:50%;background:var(--heart);border:2px solid var(--card);box-sizing:border-box}
 @media(prefers-reduced-motion:reduce)''')
 r('<div class="demo" id="demoBar" hidden>','<div class="install" id="installBar" hidden><span id="installText"></span><button class="btn sm pri" id="installBtn" hidden>Установить</button><button class="btn sm soft" id="installNo">Понятно</button></div>\n  <div class="demo" id="demoBar" hidden>')
 # storage
@@ -92,7 +92,7 @@ open('/home/user/books-pwa/manifest.webmanifest','w').write('''{
   ]
 }
 ''')
-open('/home/user/books-pwa/sw.js','w').write(r'''const V='polka-v3';
+open('/home/user/books-pwa/sw.js','w').write(r'''const V='polka-v4';
 const CORE=['./','index.html','manifest.webmanifest','girl-1.jpg','girl-2.jpg','girl-3.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
