@@ -3,35 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Моя книжная полка</title>
-<meta name="claude:search" content="Личный трекер чтения книг в мягких бежевых и лавандовых тонах: календарь месяца с отмеченными днями чтения и линейным графиком страниц, полка с обложками по три в ряд, карточка книги в виде страницы блокнота с сердечками и оценками сюжета, героев и эмоциональности кружочками. Секундомер для книг в процессе чтения, дневник сессий чтения и аналитика по дням, неделям, месяцам и году. Похоже на уютный читательский дневник или Goodreads.">
+<title>Макет новой полки</title>
+<meta name="claude:search" content="Макет обновления. Личный трекер чтения книг в мягких бежевых и лавандовых тонах: календарь месяца с отмеченными днями чтения и линейным графиком страниц, полка с обложками по три в ряд, карточка книги в виде страницы блокнота с сердечками и оценками сюжета, героев и эмоциональности кружочками. Секундомер для книг в процессе чтения, дневник сессий чтения и аналитика по дням, неделям, месяцам и году. Похоже на уютный читательский дневник или Goodreads.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&family=PT+Mono&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday and tender: a cosy reading diary kept for oneself, soft like a hand-painted animated film
    IDEA a paper notebook on a sunny desk: beige paper, lavender ink, a taped sticker, a spiral-bound page for each book
    PICTURE the month calendar with circled reading days beside the girl-on-books drawing; a tap opens a soft line chart of pages
    COLOUR warm beige ground, cream cards, light lavender fills, deep violet ink, rose hearts; night is the same desk by lamplight
-   TYPE Lora for titles, Nunito for text, PT Mono and Caveat inside the notebook page
+   TYPE Comfortaa for titles and pills, Nunito for text: soft, rounded, even
    LAYOUT laptop: calendar, picture and three pastel tiles in one row, shelves below in two columns of three; phone stacks */
 :root{color-scheme:light dark;
---bg:light-dark(#f5eee3,#1c1828);--card:light-dark(#fffaf3,#272138);--ink:light-dark(#3b3352,#efe8f7);--muted:light-dark(#8a7f96,#ab9fc0);
---line:light-dark(#eadfce,#3b3352);--lav:light-dark(#cdbfee,#6a5a9c);--lav2:light-dark(#ece5fa,#30294a);--vio:light-dark(#7d68b8,#c0aef5);
---sand:light-dark(#f2e4cc,#3a3226);--rose:light-dark(#f5dcdc,#46303c);--heart:light-dark(#d4859f,#eaa0ba);--paper:light-dark(#fdfaf4,#2b2540);
+--bg:light-dark(#fbf7f0,#1c1828);--card:light-dark(#fffdf9,#272138);--ink:light-dark(#3b3352,#efe8f7);--muted:light-dark(#8a7f96,#ab9fc0);
+--line:light-dark(#e9e0d2,#3b3352);--lav:light-dark(#d9cdf3,#6a5a9c);--lav2:light-dark(#f1ebfa,#30294a);--vio:light-dark(#7a63b5,#c0aef5);
+--sand:light-dark(#f6ecdb,#3a3226);--rose:light-dark(#f7e4e6,#46303c);--heart:light-dark(#d4859f,#eaa0ba);--paper:light-dark(#fdfaf4,#2b2540);
 --h0:light-dark(#efe7da,#2c2640);--h1:light-dark(#e2d8f5,#40366a);--h2:light-dark(#c8b7ee,#5d4d96);--h3:light-dark(#a28bdc,#8b75d0);--h4:light-dark(#7d68b8,#c0aef5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h2{font-size:24px}h3{font-size:18px}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:21px}h3{font-size:17px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--vio);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .top{padding-top:clamp(20px,3vw,36px)}
 .hi{color:var(--muted);font-weight:600;margin:0 0 4px}
-h1{font-size:clamp(32px,4.6vw,46px)}
+h1{font-size:clamp(24px,3.6vw,34px);color:var(--vio)}
 .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
 .tabs a{color:var(--ink);text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;background:var(--card);box-shadow:0 1px 0 var(--line)}
 .tabs a.on{background:var(--vio);color:#fff}
@@ -53,7 +53,7 @@ h1{font-size:clamp(32px,4.6vw,46px)}
 .home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3.2fr);gap:16px;margin-bottom:34px}
 .cal{cursor:pointer}
 .calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.calh b{font-family:Lora,Georgia,serif;font-size:21px;font-weight:600}
+.calh b{font-family:Nunito,system-ui,sans-serif;font-size:21px;font-weight:600}
 .ib{background:none;border:0;min-width:40px;min-height:40px;border-radius:12px;color:var(--muted);font-size:18px}
 .ib:hover{background:var(--lav2);color:var(--ink)}
 .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
@@ -71,7 +71,7 @@ h1{font-size:clamp(32px,4.6vw,46px)}
 .pic img{width:100%;max-width:260px;height:auto;display:block;mix-blend-mode:multiply}
 .tiles{display:grid;gap:16px;grid-template-rows:repeat(3,minmax(0,1fr))}
 .tile{border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
-.tile b{font-family:Lora,Georgia,serif;font-size:clamp(26px,3vw,32px);font-weight:600;line-height:1.05;white-space:nowrap}
+.tile b{font-family:Nunito,system-ui,sans-serif;font-size:clamp(26px,3vw,32px);font-weight:600;line-height:1.05;white-space:nowrap}
 .tile small{font-size:14px;color:var(--muted);font-weight:600}
 .tile .tsub{font-size:13px;color:var(--muted)}
 .t1{background:var(--sand)}.t2{background:var(--lav2)}.t3{background:var(--rose)}
@@ -79,11 +79,11 @@ h1{font-size:clamp(32px,4.6vw,46px)}
 .chartbox[hidden]{display:none}
 .fig{position:relative;height:260px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-svg text{font:12px Nunito,sans-serif;fill:var(--muted)}
+svg text{font:12px Nunito,system-ui,sans-serif;fill:var(--muted)}
 .cbh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}
 .shelf h2{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
-.shelf h2 span{font-family:Nunito,sans-serif;font-size:15px;color:var(--muted);font-weight:700}
+.shelf h2 span{font-family:Nunito,system-ui,sans-serif;font-size:15px;color:var(--muted);font-weight:700}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
 .bk{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column}
 .bk .t{font-weight:800;line-height:1.25;margin-top:9px;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
@@ -93,7 +93,7 @@ svg text{font:12px Nunito,sans-serif;fill:var(--muted)}
 .bk .icons{margin-top:5px}
 .cover{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;overflow:hidden;background:var(--c);color:#3b3352;display:flex;flex-direction:column;justify-content:center;padding:14% 12%;text-align:center;box-shadow:0 8px 18px -12px rgba(59,51,82,.55)}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover .ct{font-family:Lora,Georgia,serif;font-weight:600;font-size:var(--fs,15px);line-height:1.15;overflow-wrap:anywhere}
+.cover .ct{font-family:Nunito,system-ui,sans-serif;font-weight:600;font-size:var(--fs,15px);line-height:1.15;overflow-wrap:anywhere}
 .cover .ca{font-size:11px;margin-top:8px;opacity:.75}
 .cover .cr{width:28px;height:2px;border-radius:2px;background:currentColor;opacity:.35;margin:9px auto 0}
 .bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden}
@@ -110,7 +110,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
 .day{margin-bottom:20px}
 .dayh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding-bottom:6px;margin-bottom:4px;border-bottom:1.5px solid var(--line)}
-.dayh b{font-family:Lora,Georgia,serif;font-size:17px;font-weight:600}
+.dayh b{font-family:Nunito,system-ui,sans-serif;font-size:17px;font-weight:600}
 .dayh span{color:var(--muted);font-size:14px}
 .ses{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:7px 0}
 .mini{width:34px;aspect-ratio:2/3;border-radius:6px;background:var(--c);overflow:hidden;position:relative}
@@ -131,11 +131,11 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
 .seg button{border:0;background:none;min-height:38px;padding:0 15px;border-radius:999px;font-weight:700;font-size:14px}
 .seg button.on{background:var(--lav)}
 .nav{display:flex;align-items:center;gap:4px}
-.nav b{font-family:Lora,Georgia,serif;font-size:21px;font-weight:600;padding:0 6px;white-space:nowrap}
+.nav b{font-family:Nunito,system-ui,sans-serif;font-size:21px;font-weight:600;padding:0 6px;white-space:nowrap}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-bottom:20px}
 .kpi{padding:16px 18px;border-radius:22px;background:var(--card)}
 .kpi:nth-child(3n+1){background:var(--sand)}.kpi:nth-child(3n+2){background:var(--lav2)}.kpi:nth-child(3n){background:var(--rose)}
-.kpi b{display:block;font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.1}
+.kpi b{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.1}
 .kpi small{color:var(--muted);font-size:13px;font-weight:600}
 .kpi em{font-style:normal;font-size:13px;font-weight:700;color:var(--vio)}
 .chart{display:flex;align-items:flex-end;gap:3px;height:210px;padding-top:22px;border-bottom:1.5px solid var(--line)}
@@ -173,7 +173,7 @@ dialog::backdrop{background:rgba(60,48,90,.38)}
 /* notebook page */
 #dBook{background:var(--paper);width:min(860px,calc(100vw - 16px))}
 #dBook .dh{background:var(--paper)}
-.nb{position:relative;padding:26px 26px 28px 64px;font-family:"PT Mono",ui-monospace,monospace}
+.nb{position:relative;padding:26px 26px 28px 64px;font-family:Nunito,system-ui,sans-serif}
 .nb::before{content:"";position:absolute;left:10px;top:14px;bottom:14px;width:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='24'%3E%3Ccircle cx='30' cy='12' r='4' fill='%23d8cfc0'/%3E%3Cpath d='M30 9 C12 4 2 9 4 12 C6 16 20 16 30 13' fill='none' stroke='%233b3352' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y}
 .nbt{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px;align-items:start}
 .nbt .cover{border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
@@ -181,28 +181,28 @@ dialog::backdrop{background:rgba(60,48,90,.38)}
 .lb{font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
 .vl{border-bottom:1.5px solid var(--ink);padding:4px 0 6px;font-size:15px;line-height:1.4;min-height:30px;overflow-wrap:anywhere}
 .nbs{margin-top:22px}
-.ta{width:100%;border:0;background:transparent;font:15px/1.6 "PT Mono",ui-monospace,monospace;color:inherit;resize:vertical;min-height:90px;padding:6px 0;background-image:linear-gradient(transparent calc(1.6em - 1px),var(--line) 0);background-size:100% 1.6em;background-attachment:local}
+.ta{width:100%;border:0;background:transparent;font:15px/1.6 Nunito,system-ui,sans-serif;color:inherit;resize:vertical;min-height:90px;padding:6px 0;background-image:linear-gradient(transparent calc(1.6em - 1px),var(--line) 0);background-size:100% 1.6em;background-attachment:local}
 .ta:focus{outline:none;background-color:color-mix(in srgb,var(--lav2) 45%,transparent)}
 .nbq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
 .stk{position:relative;background:light-dark(#ece7f3,#3a3352);padding:30px 20px 22px;margin-top:14px;transform:rotate(-1.2deg);box-shadow:0 10px 20px -16px rgba(0,0,0,.5)}
 .stk::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(2deg);background:light-dark(rgba(255,250,240,.75),rgba(255,255,255,.25));box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.stk h4{font-family:Caveat,cursive;font-size:26px;font-weight:700;margin:0 0 8px}
+.stk h4{font-family:Nunito,system-ui,sans-serif;font-size:26px;font-weight:700;margin:0 0 8px}
 .sc{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.sc span{font-family:Caveat,cursive;font-size:23px;line-height:1}
+.sc span{font-family:Nunito,system-ui,sans-serif;font-size:23px;line-height:1}
 .dots{display:flex;gap:2px}
 .dots button{width:34px;height:36px;border:0;background:none;padding:0;display:grid;place-items:center}
 .dots button i{width:22px;height:22px;border-radius:50%;border:1.6px solid var(--ink);display:block;transition:background .15s}
 .dots button.on i{background:var(--vio);border-color:var(--vio)}
-.stk p{font-family:Caveat,cursive;font-size:22px;line-height:1.2;margin:4px 0}
+.stk p{font-family:Nunito,system-ui,sans-serif;font-size:22px;line-height:1.2;margin:4px 0}
 .nbmeta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
-.tag{display:inline-block;font:700 12px Nunito,sans-serif;padding:3px 10px;border-radius:999px;background:var(--lav2);color:var(--ink)}
+.tag{display:inline-block;font:700 12px Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:999px;background:var(--lav2);color:var(--ink)}
 .dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
 .dates label{font-size:13px;display:grid;gap:4px;font-weight:700}
-.daysn{font:700 15px Nunito,sans-serif;color:var(--vio)}
-.nb .inp{font-family:Nunito,sans-serif;background:var(--card)}
-.nb .ses{font-family:Nunito,sans-serif}
-.pmeta{display:flex;justify-content:space-between;gap:8px;font:600 13px Nunito,sans-serif;color:var(--muted);margin-top:6px}
-.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--lav2);color:var(--ink);font:700 13px Nunito,sans-serif}
+.daysn{font:700 15px Nunito,system-ui,sans-serif;color:var(--vio)}
+.nb .inp{font-family:Nunito,system-ui,sans-serif;background:var(--card)}
+.nb .ses{font-family:Nunito,system-ui,sans-serif}
+.pmeta{display:flex;justify-content:space-between;gap:8px;font:600 13px Nunito,system-ui,sans-serif;color:var(--muted);margin-top:6px}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--lav2);color:var(--ink);font:700 13px Nunito,system-ui,sans-serif}
 .tbtn svg{width:12px;height:12px;fill:currentColor}
 .tbtn.run{background:var(--vio);color:#fff}
 .nb .tbtn{margin-top:0}
@@ -212,7 +212,7 @@ dialog::backdrop{background:rgba(60,48,90,.38)}
 .timer .tt{flex:1;min-width:0}
 .timer .tt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .timer .tt span{font-size:12px;color:var(--muted)}
-.timer .clock{font:600 26px/1 Lora,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timer .clock{font:600 26px/1 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .timer .clock.pz{color:var(--muted)}
 .timer .acts{gap:6px}
 .timer .btn{min-height:44px;padding:0 14px}
@@ -225,31 +225,115 @@ body.timing .toast{bottom:110px}
 @media(max-width:960px){.home{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.tiles{grid-column:1/-1;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.shelves{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.home{grid-template-columns:minmax(0,1fr)}.pic{min-height:0;max-height:300px}.pic img{max-width:210px}.tiles{gap:10px}.tile{padding:12px;border-radius:20px}.tile b{font-size:22px}.tile small{font-size:12px}.tabs .sp{flex-basis:100%;height:0}.tabs a{padding:9px 14px}.form{grid-template-columns:minmax(0,1fr)}.nb{padding:18px 14px 22px 46px}.nb::before{left:2px}.nbt,.nbq{grid-template-columns:minmax(0,1fr)}.nbt .cover{max-width:200px}.dates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 3em}.db{padding:16px}.dh{padding:12px 16px}.df{padding:0 16px 16px}.g3{gap:14px 10px}.bk .t{font-size:14px}}
+main{padding-bottom:110px}
+.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.rb{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 1px 0 var(--line)}
+.rb svg,.di svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:45;display:flex;justify-content:space-between;align-items:flex-end;gap:2px;width:min(460px,calc(100vw - 20px));padding:8px 10px 6px;border-radius:30px;background:var(--card);box-shadow:0 14px 34px -14px rgba(40,30,70,.45),0 0 0 1px var(--line)}
+.di{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font:700 11px Nunito,system-ui,sans-serif;background:none;border:0;padding:0;min-width:0}
+.di i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .15s}
+.di.on{color:var(--ink)}.di.on i{background:var(--lav)}
+.di.main i{width:54px;height:54px;margin-top:-20px;background:var(--vio);color:#fff;box-shadow:0 8px 18px -8px var(--vio)}
+.di.main svg{width:26px;height:26px;stroke-width:2.4}
+:root[data-theme=dark] .di.main i{color:#1c1828}
+.timer{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 86px)}
+body.timing main{padding-bottom:190px}
+.toast{bottom:104px}body.timing .toast{bottom:180px}
+.home{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+.hero{display:grid;gap:12px}
+.pic{min-height:0;padding:18px 16px 0}
+.pic img{max-width:300px;max-height:340px;width:auto}
+.pic.full{padding:0;background:none}
+.pic.full img{max-width:none;width:100%;height:auto;mix-blend-mode:normal}
+.tiles{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{padding:14px 16px}
+.tile b{font-size:clamp(22px,2.6vw,28px)}
+.arr{width:36px;height:36px;border-radius:50%;border:0;background:var(--lav2);color:var(--ink);display:grid;place-items:center;align-self:center;margin-left:2px}
+.arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.arr.up svg{transform:rotate(180deg)}
+.ctrl2{display:grid;gap:12px;justify-items:start;margin-bottom:20px}
+.ctrl2 .nav b{font-size:28px;min-width:3.5em;text-align:center}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}.pic{padding:10px 8px 0}.pic img{max-width:330px;max-height:390px}}
+@media(max-width:600px){.tiles{gap:8px}.tile{padding:12px;border-radius:20px}.tile b{font-size:20px}.tile small,.tile .tsub{font-size:12px}}
+.pic,.pic.full{display:block;padding:0;min-height:0;max-height:none;background:#fff}
+.pic img,.pic.full img{display:block;width:100%;max-width:420px;max-height:none;height:auto;aspect-ratio:600/690;object-fit:contain;margin:0 auto;mix-blend-mode:normal}
+.dock{justify-content:space-evenly;padding:8px 16px 6px;width:min(440px,calc(100vw - 24px))}
+.di{flex:0 0 64px;white-space:nowrap;font-size:11px}
+/* witchy cosy layer */
+.dd{display:inline-block;line-height:0}.dd svg{width:100%;height:100%}
+h1 .sp1{width:22px;height:22px;vertical-align:top;margin-left:4px}
+.toprow{position:relative}
+.hdeco{position:relative;width:120px;height:86px;flex:none}
+.hdeco .bk{position:absolute;right:0;bottom:0;width:96px;height:75px}
+.hdeco .ct{position:absolute;right:66px;bottom:2px;width:38px;height:44px}
+.hdeco .moon{position:absolute;right:6px;top:0;width:18px;height:18px}
+.box,.tile,.kpi{border:1.5px solid var(--line)}
+.pic{border:1.5px solid var(--line);position:relative;overflow:visible!important}
+.pic::before,.box.cal::before{content:"";position:absolute;top:-9px;left:18px;width:78px;height:22px;transform:rotate(-6deg);background:repeating-linear-gradient(45deg,rgba(201,189,234,.75) 0 6px,rgba(225,216,245,.75) 6px 12px);border-radius:3px;z-index:2}
+.box.cal{position:relative}
+.box.cal::before{left:auto;right:22px;transform:rotate(5deg);background:repeating-linear-gradient(45deg,rgba(239,220,192,.85) 0 6px,rgba(246,232,212,.85) 6px 12px)}
+.pic img{border-radius:24px}
+.shelf h2,.cbh h3,.box>h3,.box>h2{display:inline-flex;align-items:center;gap:8px;background:var(--lav2);padding:4px 16px;border-radius:999px;font-size:18px}
+.shelf h2::before{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5S3 15 3 9.2C3 6.3 5.2 4 8 4c1.7 0 3.2.9 4 2.2C12.8 4.9 14.3 4 16 4c2.8 0 5 2.3 5 5.2 0 5.8-9 11.3-9 11.3z' fill='%23b9a6e6'/%3E%3C/svg%3E") center/contain no-repeat}
+.tile b,.kpi b{font-weight:700;font-family:Comfortaa,Nunito,sans-serif}
+.cover{border-radius:10px}
+.calh b,.nav b{font-weight:400}
+/* review page */
+#dBook{background:var(--bg);width:min(640px,calc(100vw - 16px))}
+#dBook .dh{background:var(--bg)}
+.rv{padding:18px 20px 26px}
+.rvh{display:flex;justify-content:center;align-items:center;gap:8px;margin:4px 0 18px}
+.rvh .dd{width:18px;height:18px}
+.pill{display:inline-block;font-family:Comfortaa,Nunito,sans-serif;font-weight:700;background:var(--lav2);border-radius:999px;padding:3px 16px;font-size:16px;margin-bottom:10px}
+.pill.big{font-size:22px;padding:6px 24px;background:var(--lav);margin:0}
+.framewrap{position:relative;display:flex;justify-content:center;margin-bottom:18px}
+.frame{position:relative;width:min(210px,58vw);padding:12px;background:var(--card);border:1.5px solid #a9b39b;border-radius:20px;outline:1.5px dashed #c9cfbe;outline-offset:-7px}
+.frame::before,.frame::after{content:"";position:absolute;top:-10px;width:60px;height:20px;background:repeating-linear-gradient(45deg,rgba(201,189,234,.8) 0 6px,rgba(225,216,245,.8) 6px 12px);border-radius:3px}
+.frame::before{left:-14px;transform:rotate(-28deg)}.frame::after{right:-14px;transform:rotate(28deg);background:repeating-linear-gradient(45deg,rgba(223,206,180,.85) 0 6px,rgba(240,228,210,.85) 6px 12px)}
+.sprigL{position:absolute;left:calc(50% - min(105px,29vw) - 44px);bottom:-4px;width:34px;height:80px}
+.moonR{position:absolute;right:calc(50% - min(105px,29vw) - 34px);top:8px;width:22px;height:22px}
+.rf{display:grid;gap:8px;margin-bottom:18px}
+.row2{display:grid;grid-template-columns:26px 8.5em minmax(0,1fr);gap:8px;align-items:center}
+.ri svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rl{font-size:15px}
+.rbx{border:1.5px solid #bfc6b3;border-radius:12px;padding:6px 12px;min-height:38px;font-size:15px;background:var(--card);overflow-wrap:anywhere}
+input.rbx{min-height:38px;padding:4px 10px}
+.daysline{margin:2px 0 0;text-align:right;color:var(--vio);font-size:15px}
+.rcard{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px 16px 16px;margin-bottom:14px}
+.rcard.deco{padding-bottom:22px}
+.ratec{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;text-align:center;border-radius:999px;padding:10px 16px}
+.ratec .dd{width:24px;height:56px}.ratec .rt{transform:scaleX(-1)}
+.ratec .pill{margin-bottom:2px}
+.sc{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0}
+.sc span{font-size:17px}
+.recs{display:flex;flex-wrap:wrap;gap:10px 22px}
+.chk{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:6px 2px;font-size:16px;min-height:44px;color:var(--ink)}
+.chk i{width:22px;height:22px;border:1.6px solid var(--ink);border-radius:6px;display:grid;place-items:center}
+.chk.on i{background:var(--vio);border-color:var(--vio)}
+.chk.on i::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.ta{width:100%;border:0;background:transparent;font:15px/1.7em Nunito,system-ui,sans-serif;color:inherit;resize:vertical;min-height:100px;padding:2px 0;background-image:radial-gradient(circle,var(--h2) 1px,transparent 1.3px);background-size:7px 1.7em;background-position:0 calc(1.7em - 2px);background-attachment:local}
+.ta:focus{outline:none}
+.catc{position:absolute;right:14px;bottom:-6px;width:34px;height:40px}
+.bookc{position:absolute;right:10px;bottom:-4px;width:70px;height:54px}
+.mini-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}
+.mini-st div{background:var(--lav2);border-radius:14px;padding:8px 4px}
+.mini-st b{display:block;font-weight:400;font-size:16px;line-height:1.1}
+.mini-st small{font-size:12px;color:var(--muted)}
+@media(max-width:600px){.hdeco{width:92px;height:66px}.hdeco .bk{width:72px;height:56px}.hdeco .ct{right:50px;width:30px;height:35px}.row2{grid-template-columns:24px 7.2em minmax(0,1fr)}.rv{padding:14px 14px 22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <p class="hi" id="hello">Привет!</p>
-  <h1>Моя книжная полка</h1>
-  <nav class="tabs">
-    <a href="#shelf" data-v="shelf">Полка</a>
-    <a href="#diary" data-v="diary">Дневник</a>
-    <a href="#stats" data-v="stats">Аналитика</a>
-    <span class="sp"></span>
-    <button class="btn" id="dataBtn">Мои данные</button>
-    <button class="btn" id="addBook">Добавить книгу</button>
-    <button class="btn pri" id="logBtn">Записать чтение</button>
-  </nav>
+  <div class="toprow"><div><p class="hi" id="hello">Привет!</p><h1>Моя книжная полка <span class="dd sp1" data-doodle="spark"></span></h1></div><div class="hdeco"><span class="dd moon" data-doodle="moon"></span><span class="dd bk" data-doodle="books"></span><span class="dd ct" data-doodle="cat"></span></div></div>
   <div class="demo" id="demoBar" hidden><span>Сейчас на полке пример, чтобы было видно, как всё работает. Добавьте свою первую книгу, и пример исчезнет.</span><button class="btn sm soft" id="clearDemo">Убрать пример</button></div>
 </div></header>
 
 <main>
 <section class="view" id="v-shelf"><div class="wrap">
   <div class="home">
+    <div class="hero"><div class="pic" id="pic"><img id="picImg" src="girl-1.jpg" alt="" width="600" height="690"></div><div class="tiles" id="tiles"></div></div>
     <div class="box cal" id="cal" role="button" tabindex="0" aria-label="Календарь месяца, нажмите, чтобы открыть график"></div>
-    <div class="pic"><img src="reading-girl.jpg" alt="Девочка читает, сидя на стопке книг, рядом два котика" width="540" height="717"></div>
-    <div class="tiles" id="tiles"></div>
   </div>
   <div class="box chartbox" id="chartBox" hidden>
     <div class="cbh"><h3 id="lcT"></h3><button class="btn sm soft" id="lcClose">Свернуть</button></div>
@@ -279,10 +363,9 @@ body.timing .toast{bottom:110px}
 </div></section>
 
 <section class="view" id="v-stats" hidden><div class="wrap">
-  <div class="ctrl">
-    <div class="seg" id="per"><button data-p="day">День</button><button data-p="week">Неделя</button><button data-p="month">Месяц</button><button data-p="year">Год</button></div>
+  <div class="ctrl2">
     <div class="nav"><button class="ib" id="prev" aria-label="Назад">‹</button><b id="plabel"></b><button class="ib" id="next" aria-label="Вперёд">›</button></div>
-    <button class="btn sm" id="ptoday">Сегодня</button>
+    <div class="seg" id="per"><button data-p="year">Год</button><button data-p="month">Месяц</button><button data-p="week">Неделя</button><button data-p="day">День</button></div>
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="cols">
@@ -300,7 +383,7 @@ body.timing .toast{bottom:110px}
 <dialog id="dBook"><div id="dBookIn"></div></dialog>
 <dialog id="dEdit"><form id="fEdit" method="dialog"></form></dialog>
 <dialog id="dLog"><form id="fLog" method="dialog"></form></dialog>
-<dialog id="dData"><div class="dh"><h3>Мои данные</h3><button type="button" class="ib" data-close aria-label="Закрыть">✕</button></div><div class="db">
+<dialog id="dData"><div class="dh"><h3>Данные</h3><button type="button" class="ib" data-close aria-label="Закрыть">✕</button></div><div class="db">
   <p class="sub" id="dataInfo" style="margin-top:0"></p>
   <h3>Сохранить копию</h3>
   <p class="sub">Файл со всеми книгами, оценками, заметками и записями чтения. Им можно перенести полку на другое устройство или в приложение.</p>
@@ -313,10 +396,19 @@ body.timing .toast{bottom:110px}
 </div></dialog>
 <dialog id="dAsk" style="width:min(420px,calc(100vw - 20px))"><div class="db"><p id="askT" style="margin:0 0 18px;font-weight:700"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn soft" id="askNo">Отмена</button><button class="btn dan" id="askYes">Удалить</button></div></div></dialog>
 <div class="timer" id="timer" hidden role="status" aria-label="Секундомер чтения"><div id="tmMini"></div><div class="tt"><b id="tmTitle"></b><span id="tmSub"></span></div><div class="clock" id="tmClock">0:00</div><div class="acts"><button class="btn soft" id="tmPause">Пауза</button><button class="btn pri" id="tmStop">Стоп</button></div></div>
+<nav class="dock" aria-label="Меню">
+  <a href="#shelf" data-v="shelf" class="di"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v16H5zM10 4h3v16h-3z"/><path d="M15.2 5.2l2.9-.8 3.6 14.6-2.9.8z"/></svg></i><span>Полка</span></a>
+  <a href="#stats" data-v="stats" class="di"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c3-1 4-8 7-8s3 5 5 5 3-6 4-9"/></svg></i><span>Аналитика</span></a>
+  <button id="logBtn" class="di main" aria-label="Записать чтение"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></i><span>Записать</span></button>
+  <button id="addBook" class="di" aria-label="Добавить книгу"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9a3 3 0 013 3v13H8a2 2 0 01-2-2z"/><path d="M6 18a2 2 0 012-2h10"/><path d="M12 7v6M9 10h6"/></svg></i><span>Книга</span></button>
+  <button id="dataBtn" class="di" aria-label="Данные"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 17v2h14v-2"/></svg></i><span>Данные</span></button>
+</nav>
 <div class="toast" id="toast"></div>
 
 <script>
 {
+const DOODLE={"cat": "<svg viewBox=\"0 0 60 70\" aria-hidden=\"true\"><path d=\"M18 66c-6 0-8-5-6-10 2-6 7-10 7-18 0-5-3-8-3-12l-1-12 8 7c3-1 7-1 10 0l8-7-1 12c0 4-3 7-3 12 0 7 4 11 6 16 2 6-1 12-8 12z\" fill=\"#2f2943\"/><path d=\"M44 65c8 0 11-5 9-11-1-4-5-5-5-9\" fill=\"none\" stroke=\"#2f2943\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"1.8\" fill=\"#f3d27a\"/><circle cx=\"33\" cy=\"24\" r=\"1.8\" fill=\"#f3d27a\"/></svg>", "books": "<svg viewBox=\"0 0 90 70\" aria-hidden=\"true\"><g stroke=\"#3b3352\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"54\" width=\"72\" height=\"12\" rx=\"3\" fill=\"#c9bdea\"/><rect x=\"12\" y=\"42\" width=\"62\" height=\"12\" rx=\"3\" fill=\"#cfd9c2\"/><rect x=\"8\" y=\"31\" width=\"58\" height=\"11\" rx=\"3\" fill=\"#f3e3cf\"/><path d=\"M38 9h24v16a6 6 0 01-6 6H44a6 6 0 01-6-6z\" fill=\"#2f2943\"/><path d=\"M62 13h4a5 5 0 010 10h-4\" fill=\"none\"/></g><path d=\"M52 14a5 5 0 104 8 4 4 0 01-4-8z\" fill=\"#f3d27a\"/><path d=\"M44 2c-2 2 2 3 0 5M52 1c-2 2 2 3 0 5\" stroke=\"#9b8fb0\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "spark": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z\" fill=\"none\" stroke=\"#3b3352\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>", "sprig": "<svg viewBox=\"0 0 40 90\" aria-hidden=\"true\"><path d=\"M20 88C18 60 22 35 20 10\" stroke=\"#8a9a78\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M20 32c-6-2-9-7-9-7M20 48c6-2 9-7 9-7M19 64c-7-1-10-6-10-6\" stroke=\"#8a9a78\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><g fill=\"#efdcc0\" stroke=\"#3b3352\" stroke-width=\"1.1\"><circle cx=\"20\" cy=\"9\" r=\"5\"/><circle cx=\"11\" cy=\"25\" r=\"3.6\"/><circle cx=\"29\" cy=\"41\" r=\"3.6\"/><circle cx=\"9\" cy=\"58\" r=\"3.2\"/></g></svg>", "moon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 3a9 9 0 108 12A7 7 0 0115 3z\" fill=\"#f3d27a\" stroke=\"#3b3352\" stroke-width=\"1.2\"/></svg>"};
+document.querySelectorAll("[data-doodle]").forEach(el=>{el.innerHTML=DOODLE[el.dataset.doodle]||""});
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -341,14 +433,14 @@ const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const STATUS={reading:'Читаю',paused:'Отложено',want:'Хочу прочитать',done:'Прочитано',dropped:'Брошено'};
 const FMT={paper:'Бумажная',ebook:'Электронная',audio:'Аудиокнига'};
 const BIND=['Твёрдый переплёт','Мягкая обложка','Интегральный переплёт','Суперобложка','Подарочное издание'];
-const SCORES=[['plot','Сюжет'],['chars','Герои'],['emo','Эмоциональность']];
+const SCORES=[['plot','Сюжет'],['chars','Герои'],['emo','Эмоции']];
 const PASTEL=['#e6dcf7','#f6e3c8','#f5d9dc','#dbe8f2','#e3ecd9','#f1e0ee','#efe6d6'];
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const sc=(b,k)=>{const v=+(b.scores?.[k])||0;return b.scale5?v:(v?Math.max(1,Math.round(v/2)):0)};
 
 /* ---------- state & storage ---------- */
 const S={books:{},sessions:{},settings:{goal:24},demo:false};
-let backend=null,col=null,view='shelf',per='month',anchor=today(),calM=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let backend=null,col=null,view='shelf',per='year',anchor=today(),calM=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 const LS='bookshelf.v1';
 const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}};
 const lsPut=()=>{if(S.demo)return;try{localStorage.setItem(LS,JSON.stringify({books:S.books,sessions:S.sessions,settings:S.settings}))}catch(e){}};
@@ -399,9 +491,12 @@ function renderHome(){
   for(let d=1;d<=n;d++){const k=ds(new Date(y,mo,d)),p=m[k]?.pages||0;g+=`<div class="d${p?' r':''}${p&&p===mx?' big':''}${k===t?' t':''}${k>t?' f':''}" title="${d} ${MG[mo]}${p?': '+p+' стр.':''}">${d}</div>`}
   $('#cal').innerHTML=`<div class="calh"><button class="ib" data-cal="-1" aria-label="Прошлый месяц">‹</button><b>${MN[mo]} ${y}</b><button class="ib" data-cal="1" aria-label="Следующий месяц">›</button></div><div class="cg">${g}</div><div class="calf"><span>Читала <b>${days} ${plural(days,['день','дня','дней'])}</b> · <b>${pages} стр.</b></span><span>${$('#chartBox').hidden?'Нажмите, чтобы увидеть график':'График открыт ниже'}</span></div>`;
   const tt=m[t]||{pages:0,min:0},st=streak(m),yr=new Date().getFullYear(),doneY=books().filter(b=>b.status==='done'&&String(b.end).startsWith(yr)).length,goal=S.settings.goal||0;
-  $('#tiles').innerHTML=`<div class="tile t1"><small>Сегодня</small><b>${tt.pages} стр.</b><span class="tsub">${tt.min?fmtMin(tt.min):'ещё не читала'}</span></div><div class="tile t2"><small>Читаю подряд</small><b>${st} ${plural(st,['день','дня','дней'])}</b><span class="tsub">${st?'не прерывайте серию':'начните сегодня'}</span></div><div class="tile t3" role="button" tabindex="0" data-goal="1" style="cursor:pointer" title="Изменить цель"><small>Книг за ${yr} · изменить цель</small><b>${doneY}${goal?' из '+goal:''}</b><span class="tsub">${goal?Math.round(doneY/goal*100)+'% цели':'цель можно задать в аналитике'}</span></div>`;
+  $('#tiles').innerHTML=`<div class="tile t1"><small>Сегодня</small><b>${tt.pages} стр.</b><span class="tsub">${tt.min?fmtMin(tt.min):'ещё не читала'}</span></div><div class="tile t2"><small>Читаю подряд</small><b>${st} ${plural(st,['день','дня','дней'])}</b><span class="tsub">${st?'не прерывайте серию':'начните сегодня'}</span></div><div class="tile t3" role="button" tabindex="0" data-goal="1" style="cursor:pointer" title="Изменить цель"><small>Книг за ${yr}</small><b>${doneY}${goal?' из '+goal:''}</b><span class="tsub">${goal?Math.round(doneY/goal*100)+'% цели':'цель можно задать в аналитике'}</span></div>`;
+  const lvlPic=(doneY<=4?1:doneY<=10?2:3),P=PICS[lvlPic-1],im=$('#picImg');
+  if(im.dataset.k!==String(lvlPic)){im.dataset.k=lvlPic;im.src=P[0];im.alt=P[1];im.width=600;im.height=P[2];$('#pic').classList.remove('full')}
   if(!$('#chartBox').hidden)drawLine();
 }
+const PICS=[['girl-1.jpg','Девочка в розовом свитере читает книгу у подушки',690],['girl-2.jpg','Девочка читает между двумя стопками книг',690],['girl-3.jpg','Девочка читает, окружённая горами книг',690]];
 function drawLine(){
   const s=$('#lc'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const m=byDate(),y=calM.getFullYear(),mo=calM.getMonth(),n=new Date(y,mo+1,0).getDate(),t=today();
@@ -454,8 +549,8 @@ function renderShelf(){
   const sorter=so==='title'?(a,b)=>a.title.localeCompare(b.title,'ru'):so==='author'?(a,b)=>String(a.author).localeCompare(b.author,'ru'):so==='rating'?(a,b)=>(b.rating||0)-(a.rating||0):(a,b)=>(b.created||0)-(a.created||0);
   const all=books().filter(b=>!q||(b.title+' '+b.author).toLowerCase().includes(q)).sort(sorter);
   const sec=[['reading','Читаю сейчас','Сейчас ничего не читаете. Откройте книгу из «Хочу прочитать» и запишите чтение.'],['done','Прочитано','Здесь появятся дочитанные книги.'],['want','Хочу прочитать','Добавьте книги, которые ждут своей очереди.'],['paused','Отложено',''],['dropped','Брошено','']];
-  $('#shelves').innerHTML=sec.map(([k,title,em])=>{const list=all.filter(b=>b.status===k);if((k==='dropped'||k==='paused')&&!list.length)return'';const lim=shown[k]||6;
-    return `<section class="shelf"><h2>${title}<span>${list.length}</span></h2>${list.length?`<div class="g3">${list.slice(0,lim).map(b=>{const p=readPages(b),pc=b.pages?Math.round(p/b.pages*100):0;return `<button class="bk" data-open="${esc(b.id)}">${cover(b)}<span class="t">${esc(b.title)}</span><span class="a">${esc(b.author)||'&nbsp;'}</span>${k==='reading'?`<span class="bar"><i style="width:${pc}%"></i></span><span class="pc">${pc}% · ${p} из ${b.pages||'?'}</span>${tBtn(b.id)}`:k==='done'?icons(b.rating||0,14):''}</button>`}).join('')}</div>${list.length>lim?`<button class="more" data-more="${k}">Показать все ${list.length}</button>`:''}`:`<div class="empty">${q?'Ничего не нашлось.':em}</div>`}</section>`}).join('');
+  $('#shelves').innerHTML=sec.map(([k,title,em])=>{const list=all.filter(b=>b.status===k);if((k==='dropped'||k==='paused')&&!list.length)return'';const lim=k==='reading'||shown[k]?list.length:3;
+    return `<section class="shelf"><h2>${title}<span>${list.length}</span>${k!=='reading'&&list.length>3?`<button class="arr${shown[k]?' up':''}" data-more="${k}" aria-expanded="${!!shown[k]}" aria-label="${shown[k]?'Свернуть':'Показать все'}"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`:''}</h2>${list.length?`<div class="g3">${list.slice(0,lim).map(b=>{const p=readPages(b),pc=b.pages?Math.round(p/b.pages*100):0;return `<button class="bk" data-open="${esc(b.id)}">${cover(b)}<span class="t">${esc(b.title)}</span><span class="a">${esc(b.author)||'&nbsp;'}</span>${k==='reading'?`<span class="bar"><i style="width:${pc}%"></i></span><span class="pc">${pc}% · ${p} из ${b.pages||'?'}</span>${tBtn(b.id)}`:k==='done'?icons(b.rating||0,14):''}</button>`}).join('')}</div>`:`<div class="empty">${q?'Ничего не нашлось.':em}</div>`}</section>`}).join('');
 }
 
 /* ---------- diary ---------- */
@@ -518,31 +613,37 @@ function renderBook(){
   const b=S.books[openId];if(!b){$('#dBook').close();return}
   const p=readPages(b),pc=b.pages?Math.round(p/b.pages*100):0,dn=daysOf(b);
   const ss=sessions().filter(s=>s.bookId===b.id),tm=ss.reduce((a,s)=>a+dur(s.from,s.to),0);
+  let pm=0,mm=0;for(const x of ss){const d=dur(x.from,x.to);if(d){pm+=+x.pages||0;mm+=d}}
   const dots=k=>{const v=sc(b,k);return `<div class="dots">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=v?'on':''}" data-sc="${k}" data-v="${i}" aria-label="${i} из 5"><i></i></button>`).join('')}</div>`};
+  const IC={t:'<path d="M4 6c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 7v13"/>',a:'<path d="M19 4C10 5 6 11 5 20"/><path d="M9 14c4 0 7-3 8-7"/>',g:'<circle cx="12" cy="12" r="2.5"/><path d="M12 4a3 3 0 010 5.5M20 12a3 3 0 01-5.5 0M12 20a3 3 0 010-5.5M4 12a3 3 0 015.5 0"/>',p:'<path d="M5 9h11v6a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M16 11h2a2.5 2.5 0 010 5h-2"/><path d="M9 3c-1 1 1 2 0 3M12 3c-1 1 1 2 0 3"/>',d:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
+  const ic=k=>`<span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span>`;
+  const rec=b.recommend||'';
   $('#dBookIn').innerHTML=`<div class="dh"><select class="inp" id="bStatus" style="width:auto;min-height:40px">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v}</option>`).join('')}</select><div style="display:flex;gap:6px"><button class="btn sm soft" data-edit="${esc(b.id)}">Редактировать</button><button class="ib" data-close aria-label="Закрыть">✕</button></div></div>
-  <div class="nb">
-    <div class="nbt"><div>${cover(b,b.title.length>30?15:19)}</div><div>
-      <div class="fld"><div class="lb">Автор:</div><div class="vl">${esc(b.author)||'&nbsp;'}</div></div>
-      <div class="fld"><div class="lb">Название:</div><div class="vl">${esc(b.title)}</div></div>
-      <div class="fld"><div class="lb">Жанр:</div><div class="vl">${esc(b.genre)||'&nbsp;'}</div></div>
-      <div class="fld"><div class="lb">Моя оценка:</div><div id="rateBox" style="margin-left:-3px">${icons(b.rating||0,28,true)}</div></div>
-      <div class="nbmeta">${b.format?`<span class="tag">${FMT[b.format]}</span>`:''}${b.format==='paper'&&b.binding?`<span class="tag">${esc(b.binding)}</span>`:''}${b.pages?`<span class="tag">${+b.pages} стр.</span>`:''}</div>
-    </div></div>
-    <div class="nbs"><div class="lb">Коротко о книге</div><textarea class="ta" id="bAnn" placeholder="О чём эта книга, в паре строк">${esc(b.annotation||'')}</textarea></div>
-    <div class="nbq">
-      <div class="nbs"><div class="lb">Цитаты</div><textarea class="ta" id="bQ" style="min-height:170px" placeholder="Строки, которые хочется сохранить">${esc(b.quotes||'')}</textarea></div>
-      <div class="stk">${b.status==='done'?`<h4>Как мне книга</h4>${SCORES.map(([k,l])=>`<div class="sc"><span>${l}</span>${dots(k)}</div>`).join('')}`:`<h4>Как мне книга</h4><p>Сюжет, герои и эмоциональность можно будет оценить, когда дочитаете.</p>`}</div>
+  <div class="rv">
+    <div class="rvh"><span class="dd s1">${DOODLE.spark}</span><span class="pill big">отзыв о книге</span><span class="dd s2">${DOODLE.spark}</span></div>
+    <div class="framewrap"><span class="dd sprigL">${DOODLE.sprig}</span><div class="frame">${cover(b,b.title.length>30?14:17)}</div><span class="dd moonR">${DOODLE.moon}</span></div>
+    <div class="rf">
+      <div class="row2">${ic('t')}<span class="rl">Название</span><span class="rbx">${esc(b.title)}</span></div>
+      <div class="row2">${ic('a')}<span class="rl">Автор</span><span class="rbx">${esc(b.author)||'—'}</span></div>
+      <div class="row2">${ic('g')}<span class="rl">Жанр</span><span class="rbx">${esc(b.genre)||'—'}</span></div>
+      <div class="row2">${ic('p')}<span class="rl">Страниц</span><span class="rbx">${b.pages?+b.pages:'—'}${b.format?' · '+FMT[b.format].toLowerCase():''}${b.format==='paper'&&b.binding?', '+esc(b.binding.toLowerCase()):''}</span></div>
+      <div class="row2">${ic('d')}<span class="rl">Начала читать</span><input class="rbx inp" type="date" id="bStart" value="${esc(b.start||'')}"></div>
+      <div class="row2">${ic('d')}<span class="rl">Дочитала</span><input class="rbx inp" type="date" id="bEnd" value="${esc(b.end||'')}"></div>
+      ${dn?`<p class="daysline">${dn} ${plural(dn,['день','дня','дней'])} ${b.status==='done'?'с этой книгой':'читаю'}</p>`:''}
     </div>
-    <div class="nbs"><div class="lb">Мои впечатления</div><textarea class="ta" id="bImp" style="min-height:130px" placeholder="Что почувствовала, что запомнилось, кому посоветую">${esc(b.impressions||'')}</textarea></div>
-    <div class="nbs"><div class="lb" style="margin-bottom:8px">Даты чтения</div>
-      <div class="dates"><label>Начала<input class="inp" type="date" id="bStart" value="${esc(b.start||'')}"></label><label>Дочитала<input class="inp" type="date" id="bEnd" value="${esc(b.end||'')}"></label><div style="padding-bottom:10px">${dn?`<span class="daysn">${dn} ${plural(dn,['день','дня','дней'])}</span> <span class="sub">${b.status==='done'?'с книгой':'читаю'}</span>`:'<span class="sub">Укажите даты, и я посчитаю дни</span>'}</div></div>
-      ${b.pages?`<div class="bar" style="margin-top:12px"><i style="width:${pc}%"></i></div><div class="pmeta"><span>${p} из ${+b.pages} стр.</span><span>${pc}%</span></div>`:''}
-    </div>
-    <div class="nbs"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div class="lb">Сессии чтения</div><div style="display:flex;gap:8px;flex-wrap:wrap">${b.status!=='done'&&b.status!=='dropped'?tBtn(b.id).replace('tbtn','tbtn btn sm').replace('margin-top','x'):''}<button class="btn sm pri" data-log="${esc(b.id)}">Записать чтение</button></div></div>
-      <p class="sub" style="font-family:Nunito,sans-serif;margin:6px 0">${ss.length?`${ss.length} ${plural(ss.length,['сессия','сессии','сессий'])}, ${fmtMin(tm)}`:'Пока нет записей.'}</p>
+    <div class="rcard ratec"><span class="dd lf">${DOODLE.sprig}</span><div><span class="pill">моя оценка</span><div id="rateBox">${icons(b.rating||0,30,true)}</div></div><span class="dd rt">${DOODLE.sprig}</span></div>
+    <div class="rcard"><span class="pill">как мне книга</span>${SCORES.map(([k,l])=>`<div class="sc"><span>${l}</span>${dots(k)}</div>`).join('')}</div>
+    <div class="rcard"><span class="pill">посоветую ли я эту книгу?</span><div class="recs"><button type="button" class="chk ${rec==='yes'?'on':''}" data-rec="yes" aria-pressed="${rec==='yes'}"><i></i>Да, посоветую</button><button type="button" class="chk ${rec==='no'?'on':''}" data-rec="no" aria-pressed="${rec==='no'}"><i></i>Нет</button></div></div>
+    <div class="rcard"><span class="pill">о книге</span><textarea class="ta" id="bAnn" placeholder="О чём эта книга, в паре строк">${esc(b.annotation||'')}</textarea></div>
+    <div class="rcard deco"><span class="pill">мои впечатления</span><textarea class="ta" id="bImp" style="min-height:140px" placeholder="Что почувствовала, что запомнилось, кому посоветую">${esc(b.impressions||'')}</textarea><span class="dd catc">${DOODLE.cat}</span></div>
+    <div class="rcard deco"><span class="pill">цитаты</span><textarea class="ta" id="bQ" placeholder="Строки, которые хочется сохранить">${esc(b.quotes||'')}</textarea><span class="dd bookc">${DOODLE.books}</span></div>
+    <div class="rcard"><span class="pill">чтение</span>
+      ${b.pages?`<div class="bar" style="margin-top:6px"><i style="width:${pc}%"></i></div><div class="pmeta"><span>${p} из ${+b.pages} стр.</span><span>${pc}%</span></div>`:''}
+      <div class="mini-st"><div><b>${dn||'—'}</b><small>${plural(dn||5,['день','дня','дней'])}</small></div><div><b>${ss.length}</b><small>${plural(ss.length,['сессия','сессии','сессий'])}</small></div><div><b>${tm?fmtMin(tm):'—'}</b><small>время</small></div><div><b>${mm?Math.round(pm/mm*60):'—'}</b><small>стр. в час</small></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px">${b.status!=='done'&&b.status!=='dropped'?tBtn(b.id).replace('tbtn','tbtn btn sm'):''}<button class="btn sm pri" data-log="${esc(b.id)}">Записать чтение</button></div>
       ${ss.slice(0,40).map(s=>`<div class="ses" style="grid-template-columns:minmax(0,1fr) auto auto"><div><b>${dLong(s.date)}</b><div class="tm">${esc(s.from)}–${esc(s.to)} · ${fmtMin(dur(s.from,s.to))}</div></div><div class="pg">${+s.pages||0} стр.</div><div class="acts"><button class="ib" data-es="${esc(s.id)}" aria-label="Изменить">✎</button><button class="ib" data-ds="${esc(s.id)}" aria-label="Удалить">✕</button></div></div>`).join('')}
     </div>
-    <div style="margin-top:24px"><button class="btn sm dan" data-delbook="${esc(b.id)}">Удалить книгу</button></div>
+    <div style="margin-top:20px;text-align:center"><button class="btn sm dan" data-delbook="${esc(b.id)}">Удалить книгу</button></div>
   </div>`;
 }
 function openBook(id){openId=id;renderBook();const d=$('#dBook');if(!d.open)d.showModal();d.scrollTop=0}
@@ -616,7 +717,7 @@ function render(){
   const dB=$('#dBook'),ae=document.activeElement;
   if(dB.open&&!(dB.contains(ae)&&ae.matches('textarea,input,select')))renderBook();
 }
-function route(){const h=location.hash.slice(1);view=['shelf','diary','stats'].includes(h)?h:'shelf';document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));render()}
+function route(){const h=location.hash.slice(1);view=['shelf','stats'].includes(h)?h:'shelf';document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);document.querySelectorAll('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));render()}
 addEventListener('hashchange',route);
 
 document.addEventListener('click',e=>{
@@ -628,10 +729,11 @@ document.addEventListener('click',e=>{
   if(D.log!==undefined){openLog(D.log);return}
   if(D.open){openBook(D.open);return}
   if(D.close!==undefined){t.closest('dialog').close();return}
-  if(D.more){shown[D.more]=999;renderShelf();return}
+  if(D.more){shown[D.more]=!shown[D.more];renderShelf();return}
   if(D.p){per=D.p;renderStats();return}
   if(D.edit){openEdit(D.edit);return}
   if(D.rate){const v=+D.rate;patchBook({rating:S.books[openId].rating===v?0:v});return}
+  if(D.rec){const b=S.books[openId];patchBook({recommend:b.recommend===D.rec?'':D.rec});return}
   if(D.sc){const b=S.books[openId],v=+D.v,cur={};for(const[k]of SCORES)cur[k]=sc(b,k);cur[D.sc]=cur[D.sc]===v?0:v;patchBook({scale5:true,scores:cur});return}
   if(D.es){openLog(null,D.es);return}
   if(D.ds){ask('Удалить эту запись о чтении?',()=>del('sessions',D.ds));return}
@@ -655,7 +757,7 @@ $('#addBook').onclick=()=>openEdit();
 $('#logBtn').onclick=()=>openLog();
 $('#clearDemo').onclick=()=>{clearDemo();put('settings',{...S.settings,noDemo:true});toast('Полка готова для ваших книг')};
 $('#q').oninput=renderShelf;$('#sort').onchange=renderShelf;
-$('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);$('#ptoday').onclick=()=>{anchor=today();renderStats()};
+$('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);
 document.addEventListener('change',e=>{if(e.target.id==='goalIn'){const g=Math.max(0,parseInt(e.target.value)||0);if(g!==S.settings.goal)put('settings',{...S.settings,goal:g,goalSet:true})}});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==='stats')renderStats()},150)});
 
@@ -670,7 +772,10 @@ function demo(){
     ['db-5','Сто лет одиночества','Габриэль Гарсиа Маркес',480,'ebook','','Магический реализм','reading',-5,'',0,{},'Семь поколений семьи Буэндиа в вымышленном городке Макондо.','',''],
     ['db-6','Маленькая жизнь','Ханья Янагихара',736,'paper','Твёрдый переплёт','Роман','want','','',0,{},'','',''],
     ['db-7','Дом, в котором…','Мариам Петросян',960,'paper','Твёрдый переплёт','Роман','want','','',0,{},'','',''],
-    ['db-8','Ходячий замок','Диана Уинн Джонс',320,'paper','Твёрдый переплёт','Сказка','want','','',0,{},'','','']];
+    ['db-8','Ходячий замок','Диана Уинн Джонс',320,'paper','Твёрдый переплёт','Сказка','want','','',0,{},'','',''],
+    ['db-9','Цветы для Элджернона','Дэниел Киз',320,'paper','Мягкая обложка','Роман','want','','',0,{},'','',''],
+    ['db-10','Портрет Дориана Грея','Оскар Уайльд',320,'paper','Твёрдый переплёт','Классика','want','','',0,{},'','',''],
+    ['db-11','Кафе на краю земли','Джон Стрелеки',160,'paper','Мягкая обложка','Психология','done',-75,-71,4,{plot:3,chars:3,emo:4},'Случайный путник попадает в кафе, где меню задаёт вопросы о смысле жизни.','Лёгкая и светлая, на пару вечеров.','']];
   S.books={};S.sessions={};
   B.forEach((x,i)=>{S.books[x[0]]={id:x[0],kind:'book',title:x[1],author:x[2],pages:x[3],format:x[4],binding:x[5],genre:x[6],status:x[7],start:x[8]===''?'':D(x[8]),end:x[9]===''?'':D(x[9]),rating:x[10],scores:x[11],scale5:true,annotation:x[12],impressions:x[13],quotes:x[14],cover:null,created:100-i}});
   let k=0;

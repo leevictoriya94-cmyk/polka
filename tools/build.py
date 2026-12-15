@@ -92,8 +92,8 @@ open('/home/user/books-pwa/manifest.webmanifest','w').write('''{
   ]
 }
 ''')
-open('/home/user/books-pwa/sw.js','w').write(r'''const V='polka-v2';
-const CORE=['./','index.html','manifest.webmanifest','reading-girl.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png'];
+open('/home/user/books-pwa/sw.js','w').write(r'''const V='polka-v3';
+const CORE=['./','index.html','manifest.webmanifest','girl-1.jpg','girl-2.jpg','girl-3.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
